@@ -1,0 +1,486 @@
+[
+ {
+  "skrot": "AC",
+  "przedmioty": [
+   "matematyka",
+   "matematyka (rozszerzenie)"
+  ]
+ },
+ {
+  "skrot": "AD",
+  "przedmioty": [
+   "język francuski"
+  ]
+ },
+ {
+  "skrot": "AG",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AI",
+  "przedmioty": [
+   "język polski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AJ",
+  "przedmioty": [
+   "język francuski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AK",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "AL",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "AN",
+  "przedmioty": [
+   "geografia"
+  ]
+ },
+ {
+  "skrot": "ANa",
+  "przedmioty": [
+   "język francuski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AP",
+  "przedmioty": [
+   "edukacja obywatelska",
+   "historia",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AR",
+  "przedmioty": [
+   "język angielski",
+   "język polski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "AW",
+  "przedmioty": [
+   "wychowanie fizyczne"
+  ]
+ },
+ {
+  "skrot": "BK",
+  "przedmioty": [
+   "język francuski"
+  ]
+ },
+ {
+  "skrot": "BKr",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "BKu",
+  "przedmioty": [
+   "wychowanie fizyczne"
+  ]
+ },
+ {
+  "skrot": "BM",
+  "przedmioty": [
+   "chemia",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "BP",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "BS",
+  "przedmioty": [
+   "język niemiecki",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "DA",
+  "przedmioty": [
+   "informatyka"
+  ]
+ },
+ {
+  "skrot": "DB",
+  "przedmioty": [
+   "język francuski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "EJ",
+  "przedmioty": [
+   "język polski",
+   "język polski (rozszerzenie)"
+  ]
+ },
+ {
+  "skrot": "EK",
+  "przedmioty": [
+   "język polski"
+  ]
+ },
+ {
+  "skrot": "EP",
+  "przedmioty": [
+   "fizyka",
+   "matematyka"
+  ]
+ },
+ {
+  "skrot": "ES",
+  "przedmioty": [
+   "matematyka",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "GJ",
+  "przedmioty": [
+   "język niemiecki"
+  ]
+ },
+ {
+  "skrot": "GK",
+  "przedmioty": [
+   "biologia",
+   "biologia (rozszerzenie)",
+   "edukacja dla bezpieczeństwa",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "GS",
+  "przedmioty": [
+   "język rosyjski"
+  ]
+ },
+ {
+  "skrot": "IK",
+  "przedmioty": [
+   "język polski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "IM",
+  "przedmioty": [
+   "język polski"
+  ]
+ },
+ {
+  "skrot": "JD",
+  "przedmioty": [
+   "geografia",
+   "geografia (rozszerzenie)",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "JF",
+  "przedmioty": [
+   "język niemiecki"
+  ]
+ },
+ {
+  "skrot": "JG",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "JL",
+  "przedmioty": [
+   "język francuski"
+  ]
+ },
+ {
+  "skrot": "JPo",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "KG",
+  "przedmioty": [
+   "historia",
+   "język francuski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "KGa",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "KKi",
+  "przedmioty": [
+   "informatyka"
+  ]
+ },
+ {
+  "skrot": "KP",
+  "przedmioty": [
+   "język polski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "KPo",
+  "przedmioty": [
+   "matematyka"
+  ]
+ },
+ {
+  "skrot": "KS",
+  "przedmioty": [
+   "język polski"
+  ]
+ },
+ {
+  "skrot": "KSr",
+  "przedmioty": [
+   "język niemiecki"
+  ]
+ },
+ {
+  "skrot": "KT",
+  "przedmioty": [
+   "edukacja zdrowotna"
+  ]
+ },
+ {
+  "skrot": "MA",
+  "przedmioty": [
+   "plastyka"
+  ]
+ },
+ {
+  "skrot": "MB",
+  "przedmioty": [
+   "geografia",
+   "geografia PR DW",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MG",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MJ",
+  "przedmioty": [
+   "wychowanie fizyczne"
+  ]
+ },
+ {
+  "skrot": "MK",
+  "przedmioty": [
+   "matematyka",
+   "matematyka (rozszerzenie)"
+  ]
+ },
+ {
+  "skrot": "MKr",
+  "przedmioty": [
+   "wychowanie fizyczne"
+  ]
+ },
+ {
+  "skrot": "ML",
+  "przedmioty": [
+   "geografia",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MM",
+  "przedmioty": [
+   "wychowanie fizyczne",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MO",
+  "przedmioty": [
+   "wychowanie fizyczne",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MW",
+  "przedmioty": [
+   "wychowanie fizyczne",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MZ",
+  "przedmioty": [
+   "język francuski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "MŚ",
+  "przedmioty": [
+   "fizyka",
+   "fizyka (rozszerzenie)",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "NP",
+  "przedmioty": [
+   "matematyka",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "OP",
+  "przedmioty": [
+   "język angielski",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "PG",
+  "przedmioty": [
+   "biznes i zarządzanie",
+   "edukacja obywatelska"
+  ]
+ },
+ {
+  "skrot": "PJ",
+  "przedmioty": [
+   "edukacja obywatelska",
+   "historia"
+  ]
+ },
+ {
+  "skrot": "PJę",
+  "przedmioty": [
+   "wychowanie fizyczne",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "PK",
+  "przedmioty": [
+   "biologia",
+   "biologia (rozszerzenie)",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "PR",
+  "przedmioty": [
+   "chemia",
+   "chemia (rozszerzenie)",
+   "zajęcia z wychowawcą"
+  ]
+ },
+ {
+  "skrot": "PW",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "PŁ",
+  "przedmioty": [
+   "matematyka"
+  ]
+ },
+ {
+  "skrot": "RB",
+  "przedmioty": [
+   "matematyka",
+   "matematyka PR DW"
+  ]
+ },
+ {
+  "skrot": "RJ",
+  "przedmioty": [
+   "język angielski"
+  ]
+ },
+ {
+  "skrot": "ST",
+  "przedmioty": [
+   "religia"
+  ]
+ },
+ {
+  "skrot": "TK",
+  "przedmioty": [
+   "biologia",
+   "biologia (rozszerzenie)"
+  ]
+ },
+ {
+  "skrot": "UM",
+  "przedmioty": [
+   "biologia"
+  ]
+ },
+ {
+  "skrot": "WA",
+  "przedmioty": [
+   "fizyka",
+   "fizyka (rozszerzenie)"
+  ]
+ },
+ {
+  "skrot": "WP",
+  "przedmioty": [
+   "etyka",
+   "informatyka"
+  ]
+ },
+ {
+  "skrot": "ZK",
+  "przedmioty": [
+   "edukacja obywatelska",
+   "historia"
+  ]
+ },
+ {
+  "skrot": "wj",
+  "przedmioty": [
+   "język francuski"
+  ]
+ }
+]
