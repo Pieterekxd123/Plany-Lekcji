@@ -1,0 +1,51 @@
+name: Próbki planów (pomocnicze)
+# Jednorazowo pobiera publiczne plany w PDF ze stron szkół do folderu probki/ – do przygotowania odczytu PDF.
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: plany-zapis
+  cancel-in-progress: false
+jobs:
+  probki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: pip install requests
+      - name: Pobierz próbki
+        run: |
+          mkdir -p probki && cd probki
+          python - <<'PY'
+          import requests, re, urllib.parse as up
+          s=requests.Session(); s.headers["User-Agent"]="Plany-Lekcji (probki)"
+          def save(name,url):
+              try:
+                  r=s.get(url,timeout=60); open(name,"wb").write(r.content); print(name,r.status_code,len(r.content),r.headers.get("content-type"),url)
+                  return r
+              except Exception as e: print("ERR",name,url,e)
+          r=save("lo1.html","https://lo1.wroc.pl/plan-lekcji,150,pl")
+          for i,u in enumerate(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',r.text if r else ""))):
+              save(f"lo1-{i}.pdf",up.urljoin("https://lo1.wroc.pl/",u))
+          r=save("lo2.html","https://lo2.wroc.pl/p,31,plan-lekcji-20262027")
+          arts=re.findall(r'href="(https?://lo2\.wroc\.pl/art,[^"]+)"',r.text if r else "")
+          for i,a in enumerate(list(dict.fromkeys(arts))[:2]):
+              ra=save(f"lo2-art{i}.html",a)
+              for j,u in enumerate(dict.fromkeys(re.findall(r'href="([^"]*getfile[^"]*)"',ra.text if ra else ""))):
+                  save(f"lo2-art{i}-{j}.bin",up.urljoin(a,u.replace("&amp;","&")))
+          r=save("lo10.html","https://www.lo10.wroc.pl/plan-lekcji/")
+          for i,u in enumerate(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',r.text if r else ""))):
+              save(f"lo10-{i}.pdf",u)
+          r=save("alo.html","https://liceum.pwr.edu.pl/strefa-ucznia/plan-lekcji/")
+          for i,u in enumerate(list(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',r.text if r else "")))[:20]):
+              save(f"alo-{i:02d}.pdf",u)
+          for u in ["https://lo15.wroc.pl/","http://lo15.wroc.pl/","https://www.lo15.wroc.pl/","http://www.lo15.wroc.pl/"]:
+              save("lo15-"+re.sub(r"\W","_",u)+".html",u)
+          PY
+          ls -la
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probki && git commit -m "Próbki planów PDF" && git push origin HEAD:main
