@@ -1,0 +1,43 @@
+name: Zgłoszenia nauczycieli z formularzy
+
+on:
+  schedule:
+    # codziennie ok. 14:00 (13:03 UTC = 14:03 zimą / 15:03 latem): analiza nowych zgłoszeń ze wszystkich szkół
+    - cron: "3 13 * * *"
+    # codziennie w nocy (0:47 UTC): decyzje z panelu – rano są na stronach
+    - cron: "47 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plany-zapis
+  cancel-in-progress: false
+
+jobs:
+  zgloszenia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Zgłoszenia i decyzje
+        run: |
+          if [ "${{ github.event.schedule }}" = "3 13 * * *" ]; then python engine/zgloszenia.py --zgloszenia
+          elif [ "${{ github.event.schedule }}" = "47 0 * * *" ]; then python engine/zgloszenia.py --decyzje
+          else python engine/zgloszenia.py; fi
+      - name: Przebuduj strony (nowe nazwiska), zapisz i opublikuj
+        run: |
+          python engine/build.py --bez-pobierania
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*/nauczyciele.txt' '*/data/*.json' '*/index.html'
+          if git diff --cached --quiet; then echo "Bez zmian."; exit 0; fi
+          git commit -m "Zgłoszenia nauczycieli – $(TZ=Europe/Warsaw date '+%d.%m.%Y %H:%M')"
+          git push origin HEAD:main
+          git push --force origin HEAD:gh-pages
