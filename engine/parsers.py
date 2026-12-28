@@ -15,6 +15,11 @@ import time
 import requests
 from bs4 import BeautifulSoup
 
+# serwery GitHub Actions nie mają IPv6 – łączymy się tylko po IPv4 (inaczej np. EduPage zwraca „Network is unreachable”)
+import socket  # noqa: E402
+import urllib3.util.connection as _uc  # noqa: E402
+_uc.allowed_gai_family = lambda: socket.AF_INET
+
 UA = "Plany-Lekcji (nieoficjalne zestawienie planow lekcji)"
 MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
           "sierpnia", "września", "października", "listopada", "grudnia"]
