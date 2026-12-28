@@ -1,0 +1,11 @@
+[
+ {"id": "lo3",  "nazwa": "LO nr III",  "rzym": "III",  "pelna": "III Liceum Ogólnokształcące im. Adama Mickiewicza we Wrocławiu",
+  "format": "zorza", "zrodlo": "https://zorza.lo3.wroc.pl", "strona": "https://zorza.lo3.wroc.pl/timetable/", "sale": "auto"},
+ {"id": "lo7",  "nazwa": "LO nr VII",  "rzym": "VII",  "pelna": "VII Liceum Ogólnokształcące im. K. K. Baczyńskiego we Wrocławiu",
+  "format": "dobryplan", "zrodlo": "https://www.lo7.wroc.pl/", "strona": "https://www.lo7.wroc.pl/", "sale": "auto"},
+ {"id": "lo8",  "nazwa": "LO nr VIII", "rzym": "VIII", "pelna": "VIII Liceum Ogólnokształcące im. Bolesława Krzywoustego we Wrocławiu",
+  "format": "edupage", "zrodlo": "https://lo8wroclaw.edupage.org", "strona": "https://lo8wroclaw.edupage.org/timetable/", "sale": "auto"},
+ {"id": "lo13", "nazwa": "LO nr XIII", "rzym": "XIII", "pelna": "XIII Liceum Ogólnokształcące im. Aleksandra Fredry we Wrocławiu",
+  "format": "optivum", "zrodlo": "https://www.lo13.wroc.pl/plan_nowa/plany/o{}.html", "strona": "https://www.lo13.wroc.pl/p/Plan%20lekcji",
+  "sale": "lo13", "grupy": {"religia": "BM"}}
+]

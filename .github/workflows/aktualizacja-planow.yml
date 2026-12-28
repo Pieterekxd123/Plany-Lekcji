@@ -1,0 +1,86 @@
+name: Aktualizacja planów lekcji
+
+on:
+  # co tydzień w nocy z niedzieli na poniedziałek: 1:17 UTC = 2:17 zimą / 3:17 latem – gotowe przed 5:00
+  schedule:
+    - cron: "17 1 * * 1"
+  # ręcznie: Actions → Aktualizacja planów lekcji → Run workflow (można podać szkoły, np. „lo3 lo7”)
+  workflow_dispatch:
+    inputs:
+      szkoly:
+        description: "Szkoły do pobrania (puste = wszystkie), np. lo3 lo8"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "szkoly.json"
+      - "*/nauczyciele.txt"
+      - "info.html"
+      - "sw.js"
+      - "admin.html"
+      - "odswiez.txt"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: plany-zapis
+  cancel-in-progress: false
+
+jobs:
+  aktualizuj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+
+      - name: Pobierz plany ze stron szkół i zbuduj strony
+        id: build
+        continue-on-error: true   # gdy strona którejś szkoły nie działa, i tak publikujemy
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && ! git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qE '^(engine/parsers.py|szkoly.json|odswiez.txt)$'; then
+            python engine/build.py --bez-pobierania   # zmiana nazwisk / wyglądu – bez pobierania ze szkół
+          else
+            python engine/build.py ${{ github.event.inputs.szkoly }}
+          fi
+
+      - name: Zapisz zmiany i opublikuj
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # data sprawdzenia – utrzymuje repozytorium „aktywne”, żeby GitHub nie wyłączył harmonogramu po 60 dniach
+          TZ=Europe/Warsaw date '+%Y-%m-%d %H:%M' > ostatnie-sprawdzenie.txt
+          git add -A -- index.html ostatnie-sprawdzenie.txt '*/index.html' '*/manifest.webmanifest' '*/data/*.json'
+          if git diff --cached --quiet -- index.html '*/index.html' '*/data/plan.json'; then MSG="Sprawdzono plany – bez zmian"
+          else MSG="Automatyczna aktualizacja planów lekcji"; fi
+          git commit -m "$MSG" || true
+          git push origin HEAD:main
+          git push --force origin HEAD:gh-pages
+
+      - name: Powiadomienia (zgłoszenia na GitHubie = e-mail do właściciela)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          find_issue() { gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$1\") | .number" | head -n1; }
+          for cfg in $(python -c "import json;print(' '.join(s['id']+':'+s['nazwa'].replace(' ','_') for s in json.load(open('szkoly.json'))))"); do
+            id=${cfg%%:*}; nazwa=${cfg#*:}; nazwa=${nazwa//_/ }
+            title="Nie udało się pobrać planu: $nazwa"; num=$(find_issue "$title")
+            if [ -f ".out/$id-blad.md" ]; then
+              if [ -z "$num" ]; then gh issue create --title "$title" --body-file ".out/$id-blad.md"; else gh issue edit "$num" --body-file ".out/$id-blad.md"; fi
+            elif [ -n "$num" ] && [ -f ".out/$id-ok" ]; then
+              gh issue close "$num" --comment "Plan znowu pobiera się poprawnie – zamknięte automatycznie."
+            fi
+            if [ -f ".out/$id-nowy-plan.md" ]; then
+              t="Nowy plan lekcji $nazwa: $(grep -o 'od \*\*[^*]*' ".out/$id-nowy-plan.md" | head -n1 | sed 's/\*\*//')"
+              [ -z "$(find_issue "$t")" ] && gh issue create --title "$t" --body-file ".out/$id-nowy-plan.md" || true
+            fi
+          done

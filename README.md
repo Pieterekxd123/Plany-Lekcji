@@ -1,1 +1,1 @@
-# Plany-Lekcji
+# Plany lekcji

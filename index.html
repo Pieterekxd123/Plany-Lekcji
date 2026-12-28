@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Plany lekcji – wrocławskie licea</title>
+<meta name="description" content="Czytelne plany lekcji wrocławskich liceów: klasy, nauczyciele i sale. Działa w telefonie, także bez internetu.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--chip:light-dark(#fff,#151515);--red:#e4002b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 40px;border-top:6px solid var(--ink)}
+h1{font-size:clamp(30px,7vw,46px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;line-height:1.05;margin:22px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid a{display:flex;flex-direction:column;justify-content:space-between;min-height:118px;padding:12px 14px;border:2px solid var(--line);background:var(--chip);text-decoration:none;color:inherit}
+.grid a:hover,.grid a:focus-visible{border-color:var(--ink);outline:none}
+.grid a.last{border-color:var(--red);box-shadow:inset 0 5px 0 var(--red)}
+.grid b{font-size:38px;font-weight:800;font-stretch:115%;line-height:1}
+.grid small{color:var(--mute);font-size:13px;line-height:1.3}
+.soon{margin-top:26px;padding-top:12px;border-top:2px solid var(--ink);color:var(--mute);font-size:14px}
+footer{margin-top:24px;font-size:13px;color:var(--mute)}footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Plany lekcji</h1>
+<p class="lead">Wrocławskie licea – klasy, nauczyciele i sale. Wybierz szkołę; zapamiętamy wybór.</p>
+<div class="grid" id="grid"></div>
+<p class="soon">Kolejne szkoły z projektu unity.wrocław pojawią się, gdy ich plany będą dostępne publicznie.</p>
+<footer><a href="info.html">Informacje prawne i źródła danych</a> · nieoficjalne zestawienie</footer>
+</main>
+<script>
+{
+const S=[{"id":"lo3","nazwa":"LO nr III","rzym":"III","pelna":"III Liceum Ogólnokształcące im. Adama Mickiewicza we Wrocławiu","ok":false},{"id":"lo7","nazwa":"LO nr VII","rzym":"VII","pelna":"VII Liceum Ogólnokształcące im. K. K. Baczyńskiego we Wrocławiu","ok":false},{"id":"lo8","nazwa":"LO nr VIII","rzym":"VIII","pelna":"VIII Liceum Ogólnokształcące im. Bolesława Krzywoustego we Wrocławiu","ok":false},{"id":"lo13","nazwa":"LO nr XIII","rzym":"XIII","pelna":"XIII Liceum Ogólnokształcące im. Aleksandra Fredry we Wrocławiu","ok":true}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let last="";try{last=localStorage.getItem("szkola")||""}catch(e){}
+// bez „?wybor” od razu otwieramy ostatnio wybraną szkołę
+if(last&&!/[?&]wybor/.test(location.search)&&S.some(s=>s.id==last&&s.ok))location.replace(last+"/");
+document.getElementById("grid").innerHTML=S.filter(s=>s.ok).map(s=>`<a href="${s.id}/" class="${s.id==last?"last":""}"><b>${esc(s.rzym)}</b><small>${esc(s.pelna)}</small></a>`).join("");
+try{if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
