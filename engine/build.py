@@ -174,14 +174,20 @@ def process(cfg, today, fetch=True):
             print(f"[{cfg['id']}] pobrano: {len(p['cl'])} klas, {len(p['raw'].split(';'))} lekcji, "
                   f"{len(p['hrs'])} godzin, wersji: {len(plans)}")
             (OUT / f"{cfg['id']}-ok").write_text("ok", encoding="utf-8")
+            if (folder / "data" / "bledy.txt").exists():
+                (folder / "data" / "bledy.txt").unlink()
         except Exception as e:
             traceback.print_exc()
             print(f"[{cfg['id']}] Nie udało się pobrać planu: {e}")
-            (OUT / f"{cfg['id']}-blad.md").write_text(
-                f"Automat nie mógł pobrać lub odczytać planu **{cfg['nazwa']}** ({today.isoformat()}).\n\n"
-                f"Błąd: `{e}`\n\nŹródło: {cfg['strona']}\n\nJeśli powtarza się kilka tygodni, szkoła mogła zmienić "
-                f"adres lub format planu.", encoding="utf-8")
+            bf = folder / "data" / "bledy.txt"
+            n = (int(bf.read_text()) if bf.exists() else 0) + 1
+            bf.write_text(str(n), encoding="utf-8")
             code = 2
+            if n >= 2:   # pojedyncza awaria (np. chwilowy problem z siecią) – powiadomienie dopiero, gdy się powtórzy
+                (OUT / f"{cfg['id']}-blad.md").write_text(
+                f"Automat nie mógł pobrać lub odczytać planu **{cfg['nazwa']}** ({today.isoformat()}).\n\n"
+                f"Błąd: `{e}`\n\nŹródło: {cfg['strona']}\n\nNie udało się {n} razy z rzędu. Jeśli powtarza się kilka dni, "
+                f"szkoła mogła zmienić adres lub format planu.", encoding="utf-8")
     changed, notes = update(state, plans, today)
     if changed:
         state["stand"] = parsers.pl_date(today)

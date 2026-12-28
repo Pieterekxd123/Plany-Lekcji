@@ -59,7 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # data sprawdzenia – utrzymuje repozytorium „aktywne”, żeby GitHub nie wyłączył harmonogramu po 60 dniach
           TZ=Europe/Warsaw date '+%Y-%m-%d %H:%M' > ostatnie-sprawdzenie.txt
-          git add -A -- index.html '*/index.html' '*/manifest.webmanifest' '*/data/*.json' '*/data/zrodlo.txt'
+          git add -A -- index.html '*/index.html' '*/manifest.webmanifest' '*/data/*.json' '*/data/*.txt'
           if git diff --cached --quiet; then
             # bez zmian: zapis kontrolny tylko w poniedziałki (GitHub wyłącza harmonogram po 60 dniach bez zmian w repo)
             if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date +%u)" != "1" ]; then echo "Bez zmian."; exit 0; fi
