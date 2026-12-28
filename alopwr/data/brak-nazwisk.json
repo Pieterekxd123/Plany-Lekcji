@@ -1,0 +1,428 @@
+[
+ {
+  "skrot": "AheS",
+  "przedmioty": [
+   "Hisz",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "AnG",
+  "przedmioty": [
+   "Ang",
+   "Ang-K",
+   "GzW"
+  ]
+ },
+ {
+  "skrot": "AntG",
+  "przedmioty": [
+   "GzW",
+   "O-A",
+   "WF"
+  ]
+ },
+ {
+  "skrot": "AntR",
+  "przedmioty": [
+   "Geo",
+   "GzW"
+  ]
+ },
+ {
+  "skrot": "ArAg",
+  "przedmioty": [
+   "Ch-R",
+   "Chem",
+   "GzW",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "BaJ",
+  "przedmioty": [
+   "Rel"
+  ]
+ },
+ {
+  "skrot": "BaR",
+  "przedmioty": [
+   "Bio",
+   "Biol-R",
+   "Ez"
+  ]
+ },
+ {
+  "skrot": "BoM",
+  "przedmioty": [
+   "Mat"
+  ]
+ },
+ {
+  "skrot": "BrzT",
+  "przedmioty": [
+   "BiZ",
+   "O-A",
+   "ety",
+   "fil"
+  ]
+ },
+ {
+  "skrot": "CU",
+  "przedmioty": [
+   "GzW",
+   "Mat",
+   "Mat+"
+  ]
+ },
+ {
+  "skrot": "DrJ",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "DyKa",
+  "przedmioty": [
+   "Mat",
+   "Mat+"
+  ]
+ },
+ {
+  "skrot": "FeM",
+  "przedmioty": [
+   "Biol-R"
+  ]
+ },
+ {
+  "skrot": "GołP",
+  "przedmioty": [
+   "EdB"
+  ]
+ },
+ {
+  "skrot": "GrzM",
+  "przedmioty": [
+   "GzW",
+   "WF",
+   "WF-f"
+  ]
+ },
+ {
+  "skrot": "GłaT",
+  "przedmioty": [
+   "Inf",
+   "Inf-R",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "HerM",
+  "przedmioty": [
+   "Ang-K"
+  ]
+ },
+ {
+  "skrot": "JokA",
+  "przedmioty": [
+   "Mat"
+  ]
+ },
+ {
+  "skrot": "KajI",
+  "przedmioty": [
+   "GzW",
+   "Niem"
+  ]
+ },
+ {
+  "skrot": "KozM",
+  "przedmioty": [
+   "Fiz",
+   "Fiz-R"
+  ]
+ },
+ {
+  "skrot": "LinP",
+  "przedmioty": [
+   "Ang",
+   "Ang-K"
+  ]
+ },
+ {
+  "skrot": "LudP",
+  "przedmioty": [
+   "Fiz-R",
+   "GzW",
+   "SLF"
+  ]
+ },
+ {
+  "skrot": "M.Sz-K",
+  "przedmioty": [
+   "Ang"
+  ]
+ },
+ {
+  "skrot": "MH",
+  "przedmioty": [
+   "Ch-R",
+   "Chem",
+   "GzW",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "MaM",
+  "przedmioty": [
+   "WF-f"
+  ]
+ },
+ {
+  "skrot": "MaN",
+  "przedmioty": [
+   "Inf"
+  ]
+ },
+ {
+  "skrot": "MalB",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "MiJ",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "NiU",
+  "przedmioty": [
+   "Ang",
+   "Ang-K"
+  ]
+ },
+ {
+  "skrot": "NowA",
+  "przedmioty": [
+   "Fiz-R"
+  ]
+ },
+ {
+  "skrot": "OmeD",
+  "przedmioty": [
+   "WF-f"
+  ]
+ },
+ {
+  "skrot": "OsB",
+  "przedmioty": [
+   "WF",
+   "WF-f"
+  ]
+ },
+ {
+  "skrot": "PaA",
+  "przedmioty": [
+   "Hisz"
+  ]
+ },
+ {
+  "skrot": "PeD",
+  "przedmioty": [
+   "Mat"
+  ]
+ },
+ {
+  "skrot": "PiP",
+  "przedmioty": [
+   "Ch-R",
+   "Chem"
+  ]
+ },
+ {
+  "skrot": "PieM",
+  "przedmioty": [
+   "Niem",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "PioM",
+  "przedmioty": [
+   "Hisz"
+  ]
+ },
+ {
+  "skrot": "RadK",
+  "przedmioty": [
+   "Ch-R",
+   "Chem",
+   "GzW"
+  ]
+ },
+ {
+  "skrot": "RafZ",
+  "przedmioty": [
+   "GzW",
+   "Pol"
+  ]
+ },
+ {
+  "skrot": "RomA",
+  "przedmioty": [
+   "EO",
+   "H-a",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "RotM",
+  "przedmioty": [
+   "WF-f"
+  ]
+ },
+ {
+  "skrot": "RuMa",
+  "przedmioty": [
+   "Ang",
+   "Ang-K",
+   "GzW",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "RusJ",
+  "przedmioty": [
+   "Fiz",
+   "Mat"
+  ]
+ },
+ {
+  "skrot": "SaM",
+  "przedmioty": [
+   "Bio"
+  ]
+ },
+ {
+  "skrot": "SkrzA",
+  "przedmioty": [
+   "Fiz-R"
+  ]
+ },
+ {
+  "skrot": "SoM",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "StaK",
+  "przedmioty": [
+   "Pol"
+  ]
+ },
+ {
+  "skrot": "StaP",
+  "przedmioty": [
+   "GzW",
+   "Mat",
+   "Mat+",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "SygM",
+  "przedmioty": [
+   "Pol"
+  ]
+ },
+ {
+  "skrot": "SzDo",
+  "przedmioty": [
+   "Fiz-R"
+  ]
+ },
+ {
+  "skrot": "SłuZ",
+  "przedmioty": [
+   "Mat",
+   "Mat+"
+  ]
+ },
+ {
+  "skrot": "TarJ",
+  "przedmioty": [
+   "GzW",
+   "Mat",
+   "Mat+"
+  ]
+ },
+ {
+  "skrot": "TraJ",
+  "przedmioty": [
+   "GzW",
+   "H-a"
+  ]
+ },
+ {
+  "skrot": "WalczM",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "WeB",
+  "przedmioty": [
+   "Inf-R"
+  ]
+ },
+ {
+  "skrot": "WoK",
+  "przedmioty": [
+   "Biol-R"
+  ]
+ },
+ {
+  "skrot": "WójS",
+  "przedmioty": [
+   "Mat",
+   "Mat+"
+  ]
+ },
+ {
+  "skrot": "ZaAn",
+  "przedmioty": [
+   "Ang"
+  ]
+ },
+ {
+  "skrot": "ZaJ",
+  "przedmioty": [
+   "Pol"
+  ]
+ },
+ {
+  "skrot": "ZabL",
+  "przedmioty": [
+   "Ang",
+   "Ang-K",
+   "GzW"
+  ]
+ },
+ {
+  "skrot": "ZemU",
+  "przedmioty": [
+   "Hisz",
+   "O-A"
+  ]
+ },
+ {
+  "skrot": "Zeman",
+  "przedmioty": [
+   "WF",
+   "WF-f"
+  ]
+ }
+]

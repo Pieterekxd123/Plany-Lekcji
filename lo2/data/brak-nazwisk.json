@@ -1,0 +1,405 @@
+[
+ {
+  "skrot": "BaMa",
+  "przedmioty": [
+   "gw",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "BiMa",
+  "przedmioty": [
+   "fil",
+   "filo",
+   "mpsfil"
+  ]
+ },
+ {
+  "skrot": "ChMa",
+  "przedmioty": [
+   "gw",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "ChTo",
+  "przedmioty": [
+   "ety",
+   "hist",
+   "wwśsta"
+  ]
+ },
+ {
+  "skrot": "CzJa",
+  "przedmioty": [
+   "gw",
+   "jang"
+  ]
+ },
+ {
+  "skrot": "CzMa",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "CzZb",
+  "przedmioty": [
+   "geo",
+   "gw"
+  ]
+ },
+ {
+  "skrot": "DWio",
+  "przedmioty": [
+   "gw",
+   "jang"
+  ]
+ },
+ {
+  "skrot": "DrBo",
+  "przedmioty": [
+   "jnie"
+  ]
+ },
+ {
+  "skrot": "GaMa",
+  "przedmioty": [
+   "fiz"
+  ]
+ },
+ {
+  "skrot": "GiEs",
+  "przedmioty": [
+   "gw",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "GoAl",
+  "przedmioty": [
+   "bcimspo",
+   "bio",
+   "ezdr",
+   "gw"
+  ]
+ },
+ {
+  "skrot": "GoEl",
+  "przedmioty": [
+   "bizar"
+  ]
+ },
+ {
+  "skrot": "GoP",
+  "przedmioty": [
+   "edb",
+   "gw",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "GrAr",
+  "przedmioty": [
+   "eoby",
+   "gw",
+   "hist"
+  ]
+ },
+ {
+  "skrot": "HoAn",
+  "przedmioty": [
+   "gw",
+   "jpol",
+   "lwsp"
+  ]
+ },
+ {
+  "skrot": "HoMa",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "IlMa",
+  "przedmioty": [
+   "eoby",
+   "gw",
+   "hist",
+   "wkmię",
+   "wos"
+  ]
+ },
+ {
+  "skrot": "KD",
+  "przedmioty": [
+   "amat",
+   "gw",
+   "inf",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "KKo",
+  "przedmioty": [
+   "anum",
+   "fiz",
+   "gw",
+   "inf"
+  ]
+ },
+ {
+  "skrot": "KaKa",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "KalK",
+  "przedmioty": [
+   "inf"
+  ]
+ },
+ {
+  "skrot": "KlPi",
+  "przedmioty": [
+   "fiz"
+  ]
+ },
+ {
+  "skrot": "KoAn",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "KoDa",
+  "przedmioty": [
+   "zajsp"
+  ]
+ },
+ {
+  "skrot": "KuBa",
+  "przedmioty": [
+   "ezdr",
+   "gw",
+   "rowctre",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "MaAn",
+  "przedmioty": [
+   "dor_zaw",
+   "hist"
+  ]
+ },
+ {
+  "skrot": "MaDor",
+  "przedmioty": [
+   "gw",
+   "jnie"
+  ]
+ },
+ {
+  "skrot": "MaEw",
+  "przedmioty": [
+   "gw",
+   "jpol",
+   "lwsp"
+  ]
+ },
+ {
+  "skrot": "MaWa",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "MalDo",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "MasMa",
+  "przedmioty": [
+   "gw",
+   "jnie"
+  ]
+ },
+ {
+  "skrot": "MieMa",
+  "przedmioty": [
+   "gw",
+   "jang"
+  ]
+ },
+ {
+  "skrot": "MuMi",
+  "przedmioty": [
+   "geo",
+   "gw",
+   "kar"
+  ]
+ },
+ {
+  "skrot": "NiMa",
+  "przedmioty": [
+   "mat"
+  ]
+ },
+ {
+  "skrot": "PaMa",
+  "przedmioty": [
+   "zajsp"
+  ]
+ },
+ {
+  "skrot": "PdgA",
+  "przedmioty": [
+   "amat",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "PieM",
+  "przedmioty": [
+   "jnie"
+  ]
+ },
+ {
+  "skrot": "PlTo",
+  "przedmioty": [
+   "gw",
+   "jhis",
+   "kjwkhis"
+  ]
+ },
+ {
+  "skrot": "PodAn",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "PyBe",
+  "przedmioty": [
+   "eoby",
+   "wos"
+  ]
+ },
+ {
+  "skrot": "RejA",
+  "przedmioty": [
+   "gw",
+   "jpol",
+   "szpoe"
+  ]
+ },
+ {
+  "skrot": "SioNa",
+  "przedmioty": [
+   "gw",
+   "jang"
+  ]
+ },
+ {
+  "skrot": "SkMo",
+  "przedmioty": [
+   "bio",
+   "ezdr",
+   "gw",
+   "ośro"
+  ]
+ },
+ {
+  "skrot": "StAn",
+  "przedmioty": [
+   "che",
+   "gw"
+  ]
+ },
+ {
+  "skrot": "SzAg",
+  "przedmioty": [
+   "ache",
+   "che",
+   "gw"
+  ]
+ },
+ {
+  "skrot": "SzBa",
+  "przedmioty": [
+   "gw",
+   "jpol"
+  ]
+ },
+ {
+  "skrot": "SzPa",
+  "przedmioty": [
+   "alg",
+   "gw",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "TeJa",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "TrzA",
+  "przedmioty": [
+   "amat",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "WaDo",
+  "przedmioty": [
+   "gw",
+   "jpol",
+   "szpoe"
+  ]
+ },
+ {
+  "skrot": "WeBo",
+  "przedmioty": [
+   "gw",
+   "jpol",
+   "szpoe"
+  ]
+ },
+ {
+  "skrot": "WeWi",
+  "przedmioty": [
+   "gw",
+   "mat"
+  ]
+ },
+ {
+  "skrot": "WoAn",
+  "przedmioty": [
+   "bcimspo",
+   "bio",
+   "eeko",
+   "ezdr",
+   "gw"
+  ]
+ },
+ {
+  "skrot": "WoMa",
+  "przedmioty": [
+   "gw",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "ZiWo",
+  "przedmioty": [
+   "rel"
+  ]
+ }
+]

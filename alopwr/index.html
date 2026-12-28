@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Plan lekcji ALO PWr</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan ALO">
+<meta name="claude:search" content="Czytelny plan lekcji liceum: tygodniowe rozkłady wszystkich klas, nauczycieli, sal i grup międzyoddziałowych. Wybiera się klasę, nauczyciela lub salę i widzi siatkę tygodnia z podświetloną bieżącą lekcją. Styl szwajcarskiego rozkładu jazdy: biel, czerń, czerwony akcent, duże numery lekcji.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rzeczowy, szybki do odczytu na przerwie
+   IDEA: szwajcarski rozkład jazdy na tablicy w holu szkoły
+   PICTURE: sama siatka tygodnia, numery lekcji zawieszone po lewej
+   COLOUR+TYPE: biel/czerń, sygnałowy czerwony na "teraz", delikatne barwy przedmiotów; Archivo szerokie 800
+   LAYOUT: twarda lewa krawędź, gruba górna linia, wybór u góry, siatka pod spodem */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--chip:light-dark(#fff,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topwrap{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
+.top{border-top:6px solid var(--ink);padding:8px max(4vw,14px) 10px;max-width:1400px;margin:0 auto}
+.brand{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}
+.brandl{display:flex;align-items:center;gap:10px}
+.appbtn{flex:none;min-height:32px;padding:0 10px;border:1.5px solid var(--ink);background:var(--chip);font-weight:700;font-size:13px;cursor:pointer}
+.appbtn[hidden]{display:none}
+.brand h1{margin:0;font-size:clamp(17px,2.4vw,22px);font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.brand p{margin:0;color:var(--mute);font-size:13px}
+.brand .other{color:var(--mute)}
+#net:empty{display:none}#net{color:var(--red);font-weight:700;order:3;flex-basis:100%}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin-top:8px}
+.tabs button{min-height:46px;border:0;background:var(--chip);font-weight:700;font-size:15px;cursor:pointer;padding:0 4px}
+.tabs button+button{border-left:2px solid var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.selbtn{display:flex;width:100%;margin-top:8px;min-height:54px;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--line);background:var(--chip);padding:6px 14px;cursor:pointer;text-align:left}
+.selbtn small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.selbtn b{display:block;font-size:20px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selbtn .ar{flex:none;font-size:13px;font-weight:700;color:var(--mute)}
+.selbtn[aria-expanded=true]{border-color:var(--ink)}
+.panel{display:none;border:2px solid var(--ink);border-top:0;background:var(--bg);padding:12px;max-height:min(68vh,600px);overflow-y:auto;overscroll-behavior:contain}
+.panel.open{display:block}
+.lbl{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.years button{min-height:58px;font-size:24px;font-weight:800;border:2px solid var(--line);background:var(--chip);cursor:pointer}
+.years button small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.years button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.years button[aria-pressed=true] small{color:inherit}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.opts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border:1.5px solid var(--line);background:var(--chip);text-decoration:none;font-weight:800;font-size:19px;padding:4px;text-align:center}
+.opts a:hover{border-color:var(--ink)}
+.opts a[aria-current=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.opts.tch{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opts.tch a{align-items:flex-start;text-align:left;font-size:15px;font-weight:700;padding:6px 10px;line-height:1.2}
+.opts.tch a small{font-size:12px;font-weight:500;color:var(--mute);margin-top:2px}
+.opts.tch a[aria-current=true] small{color:#fff}
+#q{width:100%;height:50px;font-size:16px;border:2px solid var(--ink);padding:0 12px;border-radius:0;background:var(--chip);margin-bottom:10px}
+.none{color:var(--mute);padding:8px 0}
+.opts.tch .zgl{grid-column:1/-1;display:block;width:100%;min-height:48px;border:1.5px dashed var(--line);background:var(--chip);cursor:pointer;color:inherit;font:inherit;}
+.opts.tch a.zgl{grid-column:1/-1;display:block;text-align:center;font-weight:500;font-size:14px;border-style:dashed;padding:12px}
+.meta .rep{color:var(--red);font-weight:700;border:0;background:none;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.vers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;border:2px solid var(--red)}
+.vers[hidden]{display:none}
+.vers button{min-height:44px;border:0;background:var(--chip);font-weight:700;font-size:14px;cursor:pointer;padding:2px 6px;line-height:1.15}
+.vers button+button{border-left:2px solid var(--red)}
+.vers button[aria-pressed=true]{background:var(--red);color:#fff}
+.vers small{display:block;font-weight:500;font-size:11.5px}
+.blok{font-size:17px;font-weight:800;margin:4px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.blok~.blok{margin-top:20px}
+</style>
+<div class="topwrap"><header class="top">
+  <div class="brand"><div class="brandl"><h1>Plan lekcji · ALO PWr</h1><button class="appbtn" id="appbtn" type="button">Aplikacja</button></div><p id="net"></p><p><span id="valid"></span> · <a href="../?wybor" class="other">inna szkoła</a></p></div>
+  <div class="vers" id="vers" hidden></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <button class="selbtn" id="selbtn" aria-expanded="false" aria-controls="panel"><span id="sellabel"></span><span class="ar" id="selar">ZMIEŃ ▾</span></button>
+  <div class="panel" id="panel"></div>
+</header></div>
+
+<style>
+main{max-width:1400px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 24px;border-top:4px solid var(--ink);padding-top:10px;margin-top:6px}
+.head h2{margin:0;font-size:clamp(36px,6vw,56px);line-height:1;font-stretch:118%;font-weight:800;letter-spacing:-.02em}
+.head .meta{color:var(--mute);font-size:14px;padding-bottom:6px}
+.head .meta b{color:var(--ink)}
+.now{margin:12px 0 0;padding:10px 14px;border-left:6px solid var(--red);background:var(--soft);font-size:15px}
+.now:empty{display:none}
+table.tt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px}
+.tt th{text-align:left;font-size:13px;font-weight:700;padding:8px 8px;border-bottom:2px solid var(--ink)}
+.tt th.today{color:var(--red)}
+.tt th.h{width:92px}
+.tt td{vertical-align:top;border-bottom:1px solid var(--line);padding:4px;height:64px}
+.tt td.h{padding:6px 8px 6px 0}
+.num{font-size:34px;font-weight:800;font-stretch:112%;line-height:.9;display:block}
+.time{font-size:12px;color:var(--mute);white-space:nowrap}
+.tt td.cur{outline:3px solid var(--red);outline-offset:-3px}
+.L{display:block;padding:5px 7px 6px;margin-bottom:3px;background:var(--c,var(--soft));border-left:4px solid var(--k,var(--mute));font-size:14px;line-height:1.25}
+.L:last-child{margin-bottom:0}
+.L .s{font-weight:700}
+.L .g{font-size:12px;color:var(--mute);font-weight:500;margin-left:3px;white-space:nowrap}
+.L .i{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px;margin-top:2px}
+.L .i a{text-decoration:none;border-bottom:1px solid currentColor}
+.L .i a:hover{color:var(--red)}
+.L .r{white-space:nowrap}
+.L .r::before{content:"s. ";color:var(--mute)}
+.days{display:none}
+.daylist{display:none}
+.empty{color:var(--mute);padding:30px 0}
+@media(max-width:760px){
+ table.tt{display:none}
+ .days{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
+ .days button{flex:1 0 auto;min-height:44px;border:1.5px solid var(--line);background:var(--chip);font-weight:700;cursor:pointer;padding:0 10px}
+ .days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .days button.today{border-bottom:4px solid var(--red)}
+ .daylist{display:block;margin-top:10px}
+ .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+ .row.cur{border-left:5px solid var(--red);padding-left:6px}
+ .row .num{font-size:30px}
+ .row .free{color:var(--mute);font-size:14px;padding-top:6px}
+}
+</style>
+<main>
+  <div class="head"><h2 id="title">—</h2><div class="meta" id="meta"></div></div>
+  <p class="now" id="now"></p>
+  <div class="days" id="days"></div>
+  <table class="tt" id="tt"></table>
+  <div class="daylist" id="daylist"></div>
+</main>
+
+<style>
+footer{max-width:1400px;margin:0 auto;padding:14px max(4vw,14px) 32px;border-top:2px solid var(--ink);color:var(--mute);font-size:13px}
+footer a{color:inherit}
+</style>
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-top:6px solid var(--ink);padding:16px max(5vw,16px) 22px}
+@media(min-width:620px){.modal{align-items:center}.sheet{border:2px solid var(--ink);border-top-width:6px}}
+.sheet h2{margin:0 0 6px;font-size:22px;font-weight:800;font-stretch:112%}
+.sheet p{margin:0 0 10px;font-size:15px}
+.sheet ol{margin:0 0 12px;padding-left:22px;font-size:15px}
+.sheet li{margin-bottom:8px}
+.sheet .x{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);margin:-8px -8px 0 0}
+.ostabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin:12px 0}
+.ostabs button{min-height:44px;border:0;background:var(--chip);font-weight:700;font-size:15px;cursor:pointer}
+.ostabs button+button{border-left:2px solid var(--ink)}
+.ostabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.inst{display:block;width:100%;min-height:50px;margin:4px 0 14px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.inst[hidden]{display:none}
+.note{font-size:13.5px;color:var(--mute);border-left:4px solid var(--line);padding-left:10px}
+.warn{border-left:4px solid var(--red);padding:8px 10px;background:var(--soft);font-size:14px;margin-bottom:12px}
+.warn[hidden]{display:none}
+.zf label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.zf input{display:block;width:100%;height:48px;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:2px solid var(--line);border-radius:0;padding:0 12px}
+.zf input:focus{border-color:var(--ink);outline:none}
+.zf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.zmsg{min-height:1.2em;font-size:14px;margin:4px 0 6px}
+.zmsg.ok{color:#1a7f37;font-weight:700}.zmsg.err{color:var(--red);font-weight:700}
+.inst:disabled{opacity:.6}
+</style>
+<div class="modal" id="appmodal" hidden role="dialog" aria-modal="true" aria-labelledby="apptitle">
+ <div class="sheet">
+  <button class="x" id="appclose" type="button" aria-label="Zamknij">×</button>
+  <h2 id="apptitle">Plan jako aplikacja</h2>
+  <p>Dodaj plan do ekranu telefonu – otwiera się jak zwykła aplikacja, bez paska przeglądarki, i działa też bez internetu.</p>
+  <p class="warn" id="appwarn" hidden>Najpierw otwórz w przeglądarce telefonu adres <b id="appurl"></b> – stamtąd dodasz aplikację.</p>
+  <div class="ostabs"><button type="button" data-os="android" aria-pressed="false">Android</button><button type="button" data-os="ios" aria-pressed="false">iPhone / iPad</button></div>
+  <div id="os-android">
+   <button class="inst" id="instbtn" type="button" hidden>Zainstaluj aplikację</button>
+   <ol>
+    <li>Otwórz tę stronę w <b>Chrome</b>.</li>
+    <li>Stuknij <b>⋮</b> (trzy kropki w prawym górnym rogu).</li>
+    <li>Wybierz <b>„Dodaj do ekranu głównego”</b> albo <b>„Zainstaluj aplikację”</b>.</li>
+    <li>Potwierdź <b>„Zainstaluj”</b> / <b>„Dodaj”</b> – ikona „ALO” pojawi się na ekranie.</li>
+   </ol>
+  </div>
+  <div id="os-ios" hidden>
+   <ol>
+    <li>Otwórz tę stronę w <b>Safari</b>.</li>
+    <li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).</li>
+    <li>Przewiń listę i wybierz <b>„Do ekranu początkowego”</b>.</li>
+    <li>Stuknij <b>„Dodaj”</b> – ikona „ALO” pojawi się na ekranie.</li>
+   </ol>
+  </div>
+  <p class="note">Po dodaniu otwórz aplikację <b>raz z internetem</b> – wtedy plan zapisze się w telefonie i będzie działał offline. Aktualizuje się sam przy każdym otwarciu z internetem.</p>
+ </div>
+</div>
+<div class="modal" id="zglmodal" hidden role="dialog" aria-modal="true" aria-labelledby="zgltitle">
+ <div class="sheet">
+  <button class="x" id="zglclose" type="button" aria-label="Zamknij">×</button>
+  <h2 id="zgltitle">Zgłoś nauczyciela</h2>
+  <p>Podaj nazwisko do skrótu z planu. Zgłoszenia są sprawdzane codziennie ok. 14:00 – prawdziwe trafiają na stronę.</p>
+  <form id="zglform" class="zf" novalidate>
+   <label>Skrót z planu<input id="zf-skrot" name="skrot" list="zf-codes" required maxlength="6" autocomplete="off" autocapitalize="off" placeholder="np. Kb"></label>
+   <datalist id="zf-codes"></datalist>
+   <label>Imię<input id="zf-imie" name="imie" required maxlength="40" autocomplete="off" autocapitalize="words" placeholder="np. Jan"></label>
+   <label>Nazwisko<input id="zf-nazwisko" name="nazwisko" required maxlength="60" autocomplete="off" autocapitalize="words" placeholder="np. Kowalski"></label>
+   <label>Przedmioty, których uczy<input id="zf-przedmioty" name="przedmioty" maxlength="150" autocomplete="off" placeholder="np. matematyka, fizyka"></label>
+   <label class="hp" aria-hidden="true">Strona www<input name="www" tabindex="-1" autocomplete="off"></label>
+   <p class="zmsg" id="zf-msg" role="status"></p>
+   <button class="inst" id="zf-send" type="submit">Wyślij</button>
+  </form>
+ </div>
+</div>
+<footer><a href="../?wybor">Wszystkie szkoły</a> · <a href="../info.html">Informacje prawne i źródła danych</a> · nieoficjalne zestawienie, stan na 28 grudnia 2026</footer>
+
+<script>
+{
+// DATA.cur = plan aktualny, DATA.next = plan przyszły (albo null); CFG = dane szkoły – uzupełniane przez engine/build.py
+const DATA={"cur":{"valid":"28 września 2026","from":"2026-09-28","subj":["Fiz-R","Geo","GzW","Mat","Bio","WF-f","fil","Niem","BiZ","Ang","Pol","Inf-R","H-a","WF","O-A","Hisz","EdB","Chem","Rel","ety","Ch-R","Inf","Biol-R","Fiz","Mat+","EO","SLF","Ez","Ang-K"],"cl":["1A","1B","1C","1D","2A","2B","2C","2D","3A","3B","3C","3D","4A","4B","4C","4D"],"hrs":["7:25–8:10","8:15–9:00","9:05–9:50","10:00–10:45","10:55–11:40","11:45–12:30","12:45–13:30","13:35–14:20","14:25–15:10","15:15–16:00","16:05–16:50","16:55–17:40","19:00–19:45"],"hn":["0","1","2","3","4","5","6","7","8","9","10","11","12"],"raw":"0|07|0|LudP|4.04||;0|06|0|LudP|4.04||;0|09|1|AntR|4.37||;0|08|2|LudP|4.04||;0|05|3|CU|4.03||;0|04|4|BaR|3.01||;0|010|5|MaM|||1A/1B/1C/1D;0|011|5|MaM|||1A/1B/1C/1D;0|011|5|OmeD|||1A/1B/1C/1D/2A;0|012|5|OmeD|||1A/1B/1C/1D/2A;0|17|6|BrzT|4.06||;0|16|3|CU|4.03||;0|18|7|KajI|4.13||;0|15|8|BrzT|4.06||;0|14|9|LinP|4.14||1A/1B;0|13|9|LinP|4.14||1A/1B;0|13|9|M.Sz-K|4.15||1A/1B;0|14|9|M.Sz-K|4.15||1A/1B;0|13|9|NiU|4.11||1A/1B;0|14|9|NiU|4.11||1A/1B;0|14|9|ZaAn|4.12||1A/1B;0|13|9|ZaAn|4.12||1A/1B;0|10|10|RafZ|2.05||;0|11|10|RafZ|2.05||;0|12|3|WójS|4.02||;0|24|11|GłaT|3.02||;0|24|11|SoM|3.04||;0|23|12|RomA|2.07||;0|22|3|WójS|4.02||;0|26|13|OsB|SW-1||;0|27|13|OsB|SW-1||;0|26|13|AntG|SW-3||1A/1B;0|27|13|AntG|SW-3||1A/1B;0|25|14|GłaT|||;0|21|15|AheS|4.09||;0|20|15|PioM|4.15||1A/1B/1C/1D;0|21|15|PioM|4.15||1A/1B/1C/1D;0|33|16|GołP|3.31||;0|36|16|GołP|3.31||;0|38|11|GłaT|3.02||;0|37|11|GłaT|3.02||;0|30|11|SoM|3.02||;0|31|11|SoM|3.02||;0|32|7|KajI|4.13||;0|35|9|LinP|4.20||1A/1B;0|35|9|M.Sz-K|4.15||1A/1B;0|35|9|NiU|4.16||1A/1B;0|35|9|ZaAn|4.12||1A/1B;0|36|17|RadK|4.21||;0|34|10|RafZ|2.05||;0|33|17|PiP|4.01||;0|32|15|AheS|4.09||;0|44|0|LudP|4.04||;0|46|3|CU|4.03||;0|42|10|RafZ|2.05||;0|45|12|RomA|2.07||;0|43|3|WójS|4.02||;0|41|18|BaJ|4.06||1A/1B;0|41|19|BrzT|4.37||1A/1B/1C/1D;0|47|5|RotM|||1A/1B/3A/3B;0|48|5|RotM|||1A/1B/3A/3B;0|48|5|OmeD|||1A/1B;0|49|5|OmeD|||1A/1B;0|48|5|OsB|||1A/1B;0|49|5|OsB|||1A/1B;0|47|14|GłaT|||;1|01|17|RadK|4.21||;1|04|1|AntR|4.37||;1|01|11|GłaT|3.02||;1|03|3|CU|4.03||;1|02|3|CU|4.03||;1|06|10|StaK|2.06||;1|05|10|StaK|2.06||;1|07|12|RomA|2.07||;1|010|5|MaM|||1A/1B/1C/1D;1|011|5|MaM|||1A/1B/1C/1D;1|011|5|OmeD|||1A/1B/1C/1D/2A;1|012|5|OmeD|||1A/1B/1C/1D/2A;1|15|2|CU|4.03||;1|17|7|KajI|4.13||;1|14|9|LinP|4.14||1A/1B;1|13|9|LinP|4.14||1A/1B;1|13|9|M.Sz-K|4.15||1A/1B;1|14|9|M.Sz-K|4.15||1A/1B;1|13|9|NiU|4.11||1A/1B;1|14|9|NiU|4.11||1A/1B;1|14|9|ZaAn|4.12||1A/1B;1|13|9|ZaAn|4.12||1A/1B;1|16|10|StaK|2.05||;1|11|3|PeD|2.06||;1|12|3|PeD|2.06||;1|17|15|ZemU|4.16||;1|22|11|SoM|3.04||;1|23|11|SoM|3.04||;1|23|11|GłaT|3.02||;1|22|11|GłaT|3.02||;1|24|12|RomA|2.07||;1|28|17|RadK|4.21||;1|26|13|AntG|SW-3||1A/1B;1|27|13|AntG|SW-3||1A/1B;1|26|13|GrzM|SW-2||;1|27|13|GrzM|SW-2||;1|25|14|PieM|||;1|20|15|PioM|4.15||1A/1B/1C/1D;1|21|15|PioM|4.15||1A/1B/1C/1D;1|38|6|BrzT|4.37||;1|36|0|LudP|4.04||;1|37|0|LudP|4.04||;1|31|16|GołP|3.31||;1|32|16|GołP|3.31||;1|32|11|SoM|3.02||;1|35|9|LinP|4.20||1A/1B;1|35|9|M.Sz-K|4.15||1A/1B;1|35|9|NiU|4.16||1A/1B;1|35|9|ZaAn|4.12||1A/1B;1|33|10|StaK|2.06||;1|34|4|BaR|3.01||;1|45|0|LudP|4.04||;1|43|3|CU|4.03||;1|42|7|KajI|4.13||;1|44|8|BrzT|4.37||;1|46|3|PeD|4.01||;1|41|18|BaJ|4.06||1A/1B;1|41|19|BrzT|4.37||1A/1B/1C/1D;1|47|5|RotM|||1A/1B/3A/3B;1|48|5|RotM|||1A/1B/3A/3B;1|48|5|OmeD|||1A/1B;1|49|5|OmeD|||1A/1B;1|48|5|OsB|||1A/1B;1|49|5|OsB|||1A/1B;1|42|15|ZemU|4.16||;1|47|14|RomA|||;2|01|9|AnG|4.11||1C/1D;2|01|9|ZabL|4.10||1C/1D;2|03|10|StaK|2.06||;2|04|10|StaK|2.06||;2|02|3|DyKa|2.04||;2|05|3|TarJ|4.01||;2|07|18|BaJ|2.06||1C/1D;2|010|5|MaM|||1A/1B/1C/1D;2|011|5|MaM|||1A/1B/1C/1D;2|06|15|AheS|4.09||;2|011|5|OmeD|||1A/1B/1C/1D/2A;2|012|5|OmeD|||1A/1B/1C/1D/2A;2|13|1|AntR|4.37||;2|17|2|TarJ|4.01||;2|18|7|PieM|4.12||;2|15|20|PiP|4.23||;2|15|9|NiU|4.11||1C/1D;2|15|9|M.Sz-K|4.15||1C/1D;2|14|12|RomA|2.07||;2|16|3|TarJ|4.01||;2|18|15|AheS|4.09||;2|21|7|PieM|4.12||;2|22|8|BrzT|4.37||;2|25|9|AnG|4.11||1C/1D;2|26|9|AnG|4.11||1C/1D;2|25|9|NiU|4.16||1C/1D;2|26|9|NiU|4.16||1C/1D;2|25|9|ZabL|4.10||1C/1D;2|26|9|ZabL|4.10||1C/1D;2|26|9|M.Sz-K|4.15||1C/1D;2|25|9|M.Sz-K|4.15||1C/1D;2|24|10|StaK|2.06||;2|23|10|StaK|2.06||;2|28|13|GrzM|||1C/1D;2|29|13|GrzM|||1C/1D;2|28|13|OsB|||;2|29|13|OsB|||;2|27|14|PieM|||;2|20|15|PioM|4.15||1A/1B/1C/1D;2|21|15|PioM|4.15||1A/1B/1C/1D;2|30|16|GołP|3.31||;2|38|16|GołP|3.31||;2|38|21|MaN|3.05||;2|37|21|MaN|3.05||;2|31|20|RadK|4.21||;2|32|20|RadK|4.21||;2|37|20|RadK|4.21||;2|31|20|PiP|4.10||;2|32|20|PiP|4.10||;2|36|12|RomA|2.07||;2|35|3|DyKa|4.03||;2|33|0|KozM|3.06||;2|34|0|KozM|3.06||;2|42|6|BrzT|4.37||;2|45|0|KozM|3.06||;2|46|3|DyKa|4.04||;2|43|3|TarJ|4.01||;2|44|4|BaR|4.02||;2|41|19|BrzT|4.37||1A/1B/1C/1D;2|48|5|OmeD|||1C/1D;2|49|5|OmeD|||1C/1D;2|48|5|OsB|||1C/1D;2|49|5|OsB|||1C/1D;2|47|5|RotM|||1C/1D/3C/3D;2|48|5|RotM|||1C/1D/3C/3D;2|47|14|BrzT|||;3|03|20|MH|4.20||;3|04|21|MaN|3.05||;3|05|21|MaN|3.05||;3|06|7|KajI|4.13||;3|04|20|MH|4.20||;3|01|9|AnG|4.11||1C/1D;3|01|9|ZabL|4.10||1C/1D;3|02|10|StaK|2.06||;3|05|22|BaR|4.23||;3|07|18|BaJ|2.06||1C/1D;3|010|5|MaM|||1A/1B/1C/1D;3|011|5|MaM|||1A/1B/1C/1D;3|06|15|ZemU|4.16||;3|03|22|BaR|4.23||;3|011|5|OmeD|||1A/1B/1C/1D/2A;3|012|5|OmeD|||1A/1B/1C/1D/2A;3|12|20|MH|4.20||;3|15|9|NiU|4.11||1C/1D;3|15|9|M.Sz-K|4.15||1C/1D;3|13|10|StaK|2.05||;3|14|10|StaK|2.05||;3|17|3|PeD|4.02||;3|16|3|PeD|4.02||;3|15|22|BaR|3.01||;3|18|15|ZemU|4.16||;3|22|3|StaP|2.08||;3|24|8|BrzT|4.37||;3|25|9|AnG|4.11||1C/1D;3|26|9|AnG|4.11||1C/1D;3|25|9|NiU|4.16||1C/1D;3|26|9|NiU|4.16||1C/1D;3|25|9|ZabL|4.10||1C/1D;3|26|9|ZabL|4.10||1C/1D;3|26|9|M.Sz-K|4.15||1C/1D;3|25|9|M.Sz-K|4.15||1C/1D;3|23|3|PeD|4.06||;3|28|13|GrzM|||1C/1D;3|29|13|GrzM|||1C/1D;3|28|13|AntG|||;3|29|13|AntG|||;3|27|14|GłaT|||;3|20|15|PioM|4.15||1A/1B/1C/1D;3|21|15|PioM|4.15||1A/1B/1C/1D;3|36|23|KozM|3.06||;3|30|1|AntR|4.37||;3|37|16|GołP|3.31||;3|35|16|GołP|3.31||;3|31|20|MH|4.20||;3|32|20|MH|4.20||;3|37|20|MH|4.20||;3|34|10|StaK|2.06||;3|33|12|RomA|2.07||;3|35|22|BaR|3.01||;3|31|22|BaR|3.01||;3|32|22|BaR|3.01||;3|46|6|BrzT|4.37||;3|42|2|MH|2.04||;3|45|3|StaP|2.08||;3|44|3|StaP|2.08||;3|41|7|KajI|4.13||;3|43|12|RomA|2.07||;3|41|19|BrzT|4.37||1A/1B/1C/1D;3|48|5|OmeD|||1C/1D;3|49|5|OmeD|||1C/1D;3|48|5|OsB|||1C/1D;3|49|5|OsB|||1C/1D;3|47|5|RotM|||1C/1D/3C/3D;3|48|5|RotM|||1C/1D/3C/3D;3|47|14|RomA|||;4|04|4|SaM|4.05||;4|09|15|PaA|4.01||;4|03|10|ZaJ|2.04||;4|05|3|StaP|2.08||2A/2B;4|01|13|Zeman|SW-1||;4|02|13|Zeman|SW-1||;4|01|13|AntG|SW-3||2A/2B;4|02|13|AntG|SW-3||2A/2B;4|06|0|SzDo|4.06||2A/2B;4|07|0|SzDo|4.06||2A/2B;4|07|3|SłuZ|4.02||2A/2B;4|06|0|NowA|4.05||2A/2B;4|05|0|NowA|4.05||2A/2B;4|05|0|KozM|3.06||2A/2B;4|06|0|KozM|3.06||2A/2B;4|07|24|StaP|2.08||2A/2B;4|08|1|AntR|4.37||;4|011|5|OmeD|||1A/1B/1C/1D/2A;4|012|5|OmeD|||1A/1B/1C/1D/2A;4|18|25|RomA|2.07||;4|19|25|RomA|2.07||;4|110|7|PieM|4.12||;4|14|3|WójS|4.02||2A/2B;4|11|17|RadK|4.21||;4|15|11|WeB|3.04||;4|16|11|WeB|3.04||;4|17|9|NiU|4.11||2A/2B;4|17|9|RuMa|4.14||2A/2B;4|13|3|TarJ|4.22||2B/2A;4|14|3|TarJ|4.22||2B/2A;4|17|9|ZaAn|4.04||2A/2B;4|17|9|M.Sz-K|4.15||2A/2B;4|15|11|MiJ|3.03||;4|16|11|MiJ|3.03||;4|110|15|ZemU|4.16||2A/2C/2D;4|13|24|WójS|4.02||2A/2B;4|13|3|DyKa|2.04||2A/2B;4|12|17|RadK|4.21||;4|11|17|PiP|4.23||;4|12|17|PiP|4.23||;4|14|3|StaP|2.08||2A/2B;4|29|26|LudP|4.04||2A/2B;4|28|1|AntR|4.37||;4|25|3|WójS|4.02||2A/2B;4|24|3|WójS|4.02||2A/2B;4|21|19|BrzT|4.37||2A/2C/2D;4|27|10|ZaJ|2.04||;4|24|24|TarJ|4.01||2B/2A;4|23|12|TraJ|4.04||;4|25|3|SłuZ|3.31||2A/2B;4|22|4|SaM|4.05||;4|24|3|StaP|2.08||2A/2B;4|25|3|StaP|2.08||2A/2B;4|26|27|BaR|3.01||;4|37|18|BaJ|4.01||2A/2B;4|38|18|BaJ|4.01||2A/2B;4|30|11|WeB|3.04||;4|31|9|NiU|4.16||2A/2B;4|32|9|NiU|4.16||2A/2B;4|31|9|RuMa|4.14||2A/2B;4|32|9|RuMa|4.14||2A/2B;4|38|5|GrzM|SW-2||2A/2B;4|39|5|GrzM|SW-2||2A/2B;4|34|10|ZaJ|2.04||;4|33|10|ZaJ|2.04||;4|36|3|TarJ|4.01||2B/2A;4|36|3|StaP|2.08||2A/2B;4|32|9|ZaAn|4.12||2A/2B;4|31|9|ZaAn|4.12||2A/2B;4|31|9|M.Sz-K|4.15||2A/2B;4|32|9|M.Sz-K|4.15||2A/2B;4|38|5|Zeman|SW-1||2A/2B;4|39|5|Zeman|SW-1||2A/2B;4|35|0|SzDo|4.06||2A/2B;4|37|11|MiJ|3.03||;4|38|11|MiJ|3.03||;4|37|14|AheS|||;4|36|3|DyKa|4.03||2A/2B;4|35|0|NowA|4.23||2A/2B;4|35|0|KozM|3.06||2A/2B;4|48|7|PieM|4.12||;4|45|8|BrzT|4.37||;4|48|15|PaA|4.09||;4|43|3|StaP|2.08||2A/2B;4|42|2|TraJ|3.01||;4|48|15|ZemU|4.16||2A/2C/2D;4|47|12|TraJ|3.01||;4|43|3|SłuZ|4.05||2A/2B;4|43|3|DyKa|4.22||2A/2B;4|44|0|SzDo|4.06||2A/2B;4|44|0|NowA|3.31||2A/2B;4|44|0|KozM|3.06||2A/2B;4|46|28|HerM|4.09||2A/2B;4|46|28|RuMa|4.14||2A/2B;4|46|28|LinP|4.11||2A/2B;4|46|28|NiU|4.15||2A/2B;5|04|7|KajI|4.13||;5|05|3|StaP|2.08||2A/2B;5|01|13|GrzM|SW-2||;5|02|13|GrzM|SW-2||;5|03|10|RafZ|2.05||;5|01|13|AntG|SW-3||2A/2B;5|02|13|AntG|SW-3||2A/2B;5|06|0|SzDo|4.06||2A/2B;5|07|0|SzDo|4.06||2A/2B;5|04|15|ZemU|4.16||;5|07|3|SłuZ|4.02||2A/2B;5|06|0|NowA|4.05||2A/2B;5|05|0|NowA|4.05||2A/2B;5|05|0|KozM|3.06||2A/2B;5|06|0|KozM|3.06||2A/2B;5|07|24|StaP|2.08||2A/2B;5|05|3|SłuZ|4.02||;5|06|24|SłuZ|4.02||;5|011|5|OmeD|||2B/2C/2D;5|012|5|OmeD|||2B/2C/2D;5|14|3|WójS|4.02||2A/2B;5|17|9|NiU|4.11||2A/2B;5|17|9|RuMa|4.14||2A/2B;5|11|1|AntR|4.37||;5|15|20|MH|4.20||;5|15|17|RadK|4.21||;5|18|11|WeB|3.04||;5|19|11|WeB|3.04||;5|13|3|TarJ|4.22||2B/2A;5|14|3|TarJ|4.22||2B/2A;5|17|9|ZaAn|4.04||2A/2B;5|17|9|M.Sz-K|4.15||2A/2B;5|12|10|RafZ|2.05||;5|16|20|MH|4.20||;5|18|11|MiJ|3.03||;5|19|11|MiJ|3.03||;5|13|24|WójS|4.02||2A/2B;5|13|3|DyKa|2.04||2A/2B;5|14|3|StaP|2.08||2A/2B;5|16|17|RadK|4.21||;5|13|3|PeD|2.06||;5|14|3|PeD|4.06||;5|29|26|LudP|4.04||2A/2B;5|25|3|WójS|4.02||2A/2B;5|24|3|WójS|4.02||2A/2B;5|21|4|SaM|3.01||;5|28|8|BrzT|4.02||;5|24|24|TarJ|4.01||2B/2A;5|23|10|RafZ|2.05||;5|29|21|MaN|3.02||;5|26|12|TraJ|2.07||;5|25|3|SłuZ|3.31||2A/2B;5|21|4|BaR|4.23||;5|20|4|BaR|4.23||;5|20|4|SaM|3.01||;5|24|3|StaP|2.08||2A/2B;5|25|3|StaP|2.08||2A/2B;5|24|23|RusJ|3.06||;5|27|1|AntR|4.37||;5|25|3|PeD|4.37||;5|22|27|BaR|3.01||;5|37|18|BaJ|4.01||2A/2B;5|38|18|BaJ|4.01||2A/2B;5|31|9|NiU|4.16||2A/2B;5|32|9|NiU|4.16||2A/2B;5|31|9|RuMa|4.14||2A/2B;5|32|9|RuMa|4.14||2A/2B;5|38|5|GrzM|SW-2||2A/2B;5|39|5|GrzM|SW-2||2A/2B;5|33|11|WeB|3.04||;5|36|3|TarJ|4.01||2B/2A;5|36|3|StaP|2.08||2A/2B;5|34|2|GrzM|4.02||;5|32|9|ZaAn|4.12||2A/2B;5|31|9|ZaAn|4.12||2A/2B;5|31|9|M.Sz-K|4.15||2A/2B;5|32|9|M.Sz-K|4.15||2A/2B;5|38|5|Zeman|SW-1||2A/2B;5|39|5|Zeman|SW-1||2A/2B;5|35|0|SzDo|4.06||2A/2B;5|33|4|BaR|3.01||;5|33|11|MiJ|3.03||;5|36|3|DyKa|4.03||2A/2B;5|35|0|NowA|4.23||2A/2B;5|35|0|KozM|3.06||2A/2B;5|35|3|SłuZ|4.05||;5|36|3|SłuZ|4.05||;5|37|14|BrzT|||;5|42|25|RomA|2.07||;5|41|25|RomA|2.07||;5|47|7|KajI|4.13||;5|43|3|StaP|2.08||2A/2B;5|45|10|RafZ|2.05||;5|44|20|MH|4.20||;5|47|15|ZemU|4.16||;5|48|12|TraJ|3.01||;5|43|3|SłuZ|4.05||2A/2B;5|43|3|DyKa|4.22||2A/2B;5|40|4|BaR|4.23||;5|44|0|SzDo|4.06||2A/2B;5|44|0|NowA|3.31||2A/2B;5|44|0|KozM|3.06||2A/2B;5|46|28|HerM|4.09||2A/2B;5|46|28|RuMa|4.14||2A/2B;5|46|28|LinP|4.11||2A/2B;5|46|28|NiU|4.15||2A/2B;5|43|20|MH|4.20||;6|06|1|AntR|4.37||;6|03|20|ArAg|2.07||;6|00|3|TarJ|4.01||2C/2D;6|01|24|TarJ|4.01||2C/2D;6|04|0|LudP|4.04||;6|05|0|LudP|4.04||;6|01|3|DyKa|2.04||2C/2D;6|08|4|SaM|||;6|07|4|SaM|||;6|04|0|SzDo|4.06||;6|05|0|SzDo|4.06||;6|02|20|ArAg|2.07||;6|01|3|CU|4.03||2C/2D;6|00|3|CU|4.03||2C/2D;6|00|24|DyKa|2.04||2C/2D;6|01|3|SłuZ|4.02||2C/2D;6|00|3|SłuZ|4.02||2C/2D;6|03|4|SaM|3.01||;6|02|4|SaM|3.01||;6|011|5|OmeD|||2B/2C/2D;6|012|5|OmeD|||2B/2C/2D;6|19|9|ZaAn|4.04||2C/2D;6|14|17|PiP|4.23||;6|13|20|ArAg|4.01||;6|14|20|ArAg|4.01||;6|18|8|BrzT|4.06||;6|19|9|RuMa|4.14||2C/2D;6|11|13|AntG|SW-1||;6|12|13|AntG|SW-1||;6|19|9|AnG|4.11||2C/2D;6|19|9|ZabL|4.10||2C/2D;6|15|10|StaK|2.05||;6|11|13|Zeman|SW-3||2C/2D;6|12|13|Zeman|SW-3||2C/2D;6|110|15|ZemU|4.16||2A/2C/2D;6|17|12|TraJ|2.06||;6|16|1|AntR|4.37||;6|13|17|PiP|4.23||;6|21|19|BrzT|4.37||2A/2C/2D;6|22|3|TarJ|4.01||2C/2D;6|26|21|MaN|3.04||;6|26|21|GłaT|3.02||;6|25|10|StaK|2.06||;6|28|0|LudP|4.04||;6|29|12|TraJ|2.07||;6|24|3|PeD|4.06||2C/2D;6|22|3|DyKa|3.31||2C/2D;6|24|3|DyKa|4.05||2C/2D;6|28|0|SzDo|4.06||;6|27|0|SzDo|4.06||;6|27|0|LudP|4.04||;6|24|3|SłuZ|3.31||2C/2D;6|22|24|CU|4.03||2C/2D;6|24|3|CU|4.03||2C/2D;6|22|3|SłuZ|4.04||2C/2D;6|210|26|LudP|4.04||;6|23|27|BaR|3.01||;6|32|25|RomA|2.07||;6|38|5|GrzM|SW-1||2C/2D;6|39|5|GrzM|SW-1||2C/2D;6|34|9|ZaAn|4.12||2C/2D;6|33|9|ZaAn|4.12||2C/2D;6|37|18|BaJ|4.01||2C/2D;6|38|18|BaJ|4.01||2C/2D;6|35|7|KajI|4.13||;6|36|7|KajI|4.13||;6|33|9|RuMa|4.14||2C/2D;6|34|9|RuMa|4.14||2C/2D;6|35|15|AheS|4.09||;6|36|15|AheS|4.09||;6|34|9|AnG|4.11||2C/2D;6|33|9|AnG|4.11||2C/2D;6|33|9|ZabL|4.10||2C/2D;6|34|9|ZabL|4.10||2C/2D;6|38|5|Zeman|SW-2||2C/2D;6|39|5|Zeman|SW-2||2C/2D;6|37|14|AheS|||;6|31|4|SaM|4.23||;6|30|4|SaM|4.23||;6|46|25|RomA|2.07||;6|40|3|TarJ|4.01||2C/2D;6|43|2|KajI|2.06||;6|42|10|StaK|2.06||;6|41|10|StaK|2.06||;6|48|15|ZemU|4.16||2A/2C/2D;6|45|3|PeD|4.01||2C/2D;6|44|3|PeD|4.01||2C/2D;6|40|3|DyKa|4.22||2C/2D;6|45|3|DyKa|4.22||2C/2D;6|44|3|DyKa|4.22||2C/2D;6|47|28|LinP|4.11||2C/2D;6|47|28|NiU|4.15||2C/2D;6|47|28|RuMa|4.14||2C/2D;6|47|28|HerM|4.09||2C/2D;6|45|3|SłuZ|4.05||2C/2D;6|44|3|SłuZ|4.05||2C/2D;6|40|3|CU|4.03||2C/2D;6|45|3|CU|4.03||2C/2D;6|44|3|CU|4.03||2C/2D;6|40|24|SłuZ|4.05||2C/2D;6|49|5|RotM|||2C/2D;6|410|5|RotM|||2C/2D;7|00|3|TarJ|4.01||2C/2D;7|04|25|RomA|2.07||;7|06|21|MaN|3.05||;7|08|7|KajI|4.13||;7|01|24|TarJ|4.01||2C/2D;7|02|10|RafZ|2.05||;7|05|12|TraJ|4.37||;7|01|3|DyKa|2.04||2C/2D;7|06|22|BaR|4.23||;7|01|3|CU|4.03||2C/2D;7|00|3|CU|4.03||2C/2D;7|00|24|DyKa|2.04||2C/2D;7|01|3|SłuZ|4.02||2C/2D;7|00|3|SłuZ|4.02||2C/2D;7|03|1|AntR|4.37||;7|07|23|KozM|3.06||;7|011|5|OmeD|||2B/2C/2D;7|012|5|OmeD|||2B/2C/2D;7|19|9|ZaAn|4.04||2C/2D;7|19|9|RuMa|4.14||2C/2D;7|11|13|GrzM|SW-2||;7|12|13|GrzM|SW-2||;7|16|25|RomA|2.07||;7|14|22|BaR|3.01||;7|13|22|BaR|3.01||;7|19|9|AnG|4.11||2C/2D;7|19|9|ZabL|4.10||2C/2D;7|13|20|RadK|4.21||;7|11|13|Zeman|SW-3||2C/2D;7|12|13|Zeman|SW-3||2C/2D;7|14|20|RadK|4.21||;7|110|15|ZemU|4.16||2A/2C/2D;7|18|20|RadK|4.21||;7|17|20|RadK|4.21||;7|15|12|TraJ|2.06||;7|18|22|BaR|3.01||;7|17|22|BaR|3.01||;7|21|19|BrzT|4.37||2A/2C/2D;7|22|3|TarJ|4.01||2C/2D;7|27|21|MaN|3.04||;7|23|8|BrzT|4.37||;7|29|15|PaA|4.09||;7|28|15|PaA|4.09||;7|26|2|RadK|4.37||;7|24|3|PeD|4.06||2C/2D;7|22|3|DyKa|3.31||2C/2D;7|24|3|DyKa|4.05||2C/2D;7|27|20|RadK|4.21||;7|24|3|SłuZ|3.31||2C/2D;7|22|24|CU|4.03||2C/2D;7|24|3|CU|4.03||2C/2D;7|22|3|SłuZ|4.04||2C/2D;7|25|27|BaR|3.01||;7|38|5|GrzM|SW-1||2C/2D;7|39|5|GrzM|SW-1||2C/2D;7|34|9|ZaAn|4.12||2C/2D;7|33|9|ZaAn|4.12||2C/2D;7|37|18|BaJ|4.01||2C/2D;7|38|18|BaJ|4.01||2C/2D;7|33|9|RuMa|4.14||2C/2D;7|34|9|RuMa|4.14||2C/2D;7|32|1|AntR|4.37||;7|31|7|KajI|4.13||;7|34|9|AnG|4.11||2C/2D;7|33|9|AnG|4.11||2C/2D;7|33|9|ZabL|4.10||2C/2D;7|34|9|ZabL|4.10||2C/2D;7|36|10|RafZ|2.05||;7|35|10|RafZ|2.05||;7|38|5|Zeman|SW-2||2C/2D;7|39|5|Zeman|SW-2||2C/2D;7|37|14|BrzT|||;7|40|3|TarJ|4.01||2C/2D;7|41|22|BaR|4.23||;7|46|10|RafZ|2.05||;7|41|20|RadK|4.21||;7|48|15|ZemU|4.16||2A/2C/2D;7|43|20|RadK|4.21||;7|45|3|PeD|4.01||2C/2D;7|44|3|PeD|4.01||2C/2D;7|40|3|DyKa|4.22||2C/2D;7|45|3|DyKa|4.22||2C/2D;7|44|3|DyKa|4.22||2C/2D;7|43|22|BaR|4.23||;7|42|22|BaR|4.23||;7|42|20|RadK|4.21||;7|47|28|LinP|4.11||2C/2D;7|47|28|NiU|4.15||2C/2D;7|47|28|RuMa|4.14||2C/2D;7|47|28|HerM|4.09||2C/2D;7|45|3|SłuZ|4.05||2C/2D;7|44|3|SłuZ|4.05||2C/2D;7|40|3|CU|4.03||2C/2D;7|45|3|CU|4.03||2C/2D;7|44|3|CU|4.03||2C/2D;7|40|24|SłuZ|4.05||2C/2D;7|49|5|RotM|||2C/2D;7|410|5|RotM|||2C/2D;8|03|0|KozM|3.06||3A/3B;8|02|0|KozM|3.06||3A/3B;8|04|2|ZabL|2.08||;8|02|3|TarJ|4.01||3A/3B;8|03|3|TarJ|4.01||3A/3B;8|05|4|SaM|3.01||;8|01|3|BoM|4.04||3A/3B;8|00|3|BoM|4.04||3A/3B;8|00|0|SzDo|4.06||3A/3B;8|01|0|SzDo|4.06||3A/3B;8|00|0|NowA|3.31||3A/3B;8|01|0|NowA|3.31||3A/3B;8|02|0|SkrzA|2.08||3A/3B;8|03|0|SkrzA|2.08||3A/3B;8|02|11|MiJ|3.03||3A/3B;8|03|11|MiJ|3.03||3A/3B;8|15|13|AntG|SW-1||3A/3B;8|16|13|AntG|SW-1||3A/3B;8|17|25|RomA|2.07||;8|18|9|AnG|4.11||3A/3B;8|18|9|ZabL|4.10||3A/3B;8|18|9|RuMa|4.14||3A/3B;8|18|9|LinP|4.15||3A/3B;8|10|3|TarJ|4.01||3A/3B;8|11|3|TarJ|4.01||3A/3B;8|10|3|StaP|2.08||3A/3B;8|15|13|GrzM|SW-3||;8|16|13|GrzM|SW-3||;8|10|3|JokA|4.05||3A/3B;8|12|0|SzDo|4.06||3A/3B;8|13|0|SzDo|4.06||3A/3B;8|12|11|MalB|3.02||3A/3B;8|13|11|MalB|3.02||3A/3B;8|14|14|ZemU|||;8|12|11|MiJ|3.03||3A/3B;8|13|11|MiJ|3.03||3A/3B;8|12|11|WeB|3.04||3B/3A;8|13|11|WeB|3.04||3B/3A;8|10|3|DyKa|2.04||3A/3B;8|11|3|DyKa|2.04||3A/3B;8|11|0|KozM|3.06||3A/3B;8|11|0|NowA|3.31||3A/3B;8|16|14|ZemU|||;8|25|12|TraJ|2.07||;8|22|7|PieM|4.12||;8|27|10|SygM|2.05||;8|26|10|SygM|2.05||;8|22|15|AheS|4.09||3A/3B;8|22|15|ZemU|4.16||;8|23|3|WójS|4.02||3A/3B;8|23|3|TarJ|4.01||3A/3B;8|20|3|StaP|2.08||3A/3B;8|21|3|StaP|2.08||3A/3B;8|28|3|JokA|4.05||3A/3B;8|29|3|JokA|4.05||3A/3B;8|23|3|RusJ|3.06||3A/3B;8|24|17|RadK|4.21||;8|24|17|MH|4.20||;8|21|0|SkrzA|2.05||3A/3B;8|20|11|WalczM|3.05||3A/3B;8|21|11|WalczM|3.05||3A/3B;8|23|3|DyKa|3.31||3A/3B;8|28|0|SkrzA|2.08||3A/3B;8|20|11|MalB|3.03||3A/3B;8|21|11|MalB|3.03||3A/3B;8|34|12|TraJ|4.06||;8|30|18|BaJ|4.06||3A/3B;8|32|0|KozM|3.06||3A/3B;8|31|11|WalczM|3.05||3A/3B;8|32|11|WalczM|3.05||3A/3B;8|38|9|AnG|4.11||3A/3B;8|38|9|ZabL|4.10||3A/3B;8|38|9|RuMa|4.14||3A/3B;8|38|9|LinP|4.15||3A/3B;8|39|15|AheS|4.09||3A/3B;8|35|3|WójS|4.02||3A/3B;8|36|3|WójS|4.02||3A/3B;8|35|3|TarJ|4.01||3A/3B;8|36|3|BoM|2.04||3A/3B;8|36|3|RusJ|4.37||3A/3B;8|35|3|RusJ|4.37||3A/3B;8|33|1|AntR|4.37||;8|32|0|NowA|4.02||3A/3B;8|31|0|NowA|4.02||3A/3B;8|31|0|KozM|3.06||3A/3B;8|35|0|SkrzA|2.04||3A/3B;8|31|11|WeB|3.04||3B/3A;8|32|11|WeB|3.04||3B/3A;8|36|0|SzDo|4.06||3A/3B;8|37|27|BaR|3.01||;8|43|7|PieM|4.12||;8|40|10|SygM|2.04||;8|41|10|SygM|2.04||;8|44|9|AnG|4.11||3A/3B;8|44|9|ZabL|4.10||3A/3B;8|44|9|RuMa|4.14||3A/3B;8|44|9|LinP|4.15||3A/3B;8|46|5|OmeD|SW-2||3A/3B;8|47|5|OmeD|SW-2||3A/3B;8|43|15|ZemU|4.16||;8|42|28|NiU|4.15||3A/3B;8|42|28|ZabL|4.10||3A/3B;8|42|28|RuMa|4.14||3A/3B;8|42|28|HerM|4.09||3A/3B;8|46|5|GrzM|SW-1||3A/3B;8|47|5|GrzM|SW-1||3A/3B;8|47|5|RotM|||1A/1B/3A/3B;8|48|5|RotM|||1A/1B/3A/3B;8|46|5|OsB|||3A/3B;8|47|5|OsB|||3A/3B;8|45|14|ZemU|||;9|07|7|KajI|4.13||;9|03|0|KozM|3.06||3A/3B;9|02|0|KozM|3.06||3A/3B;9|02|3|TarJ|4.01||3A/3B;9|03|3|TarJ|4.01||3A/3B;9|06|4|SaM|3.01||;9|01|3|BoM|4.04||3A/3B;9|00|3|BoM|4.04||3A/3B;9|05|10|RafZ|2.05||;9|00|0|SzDo|4.06||3A/3B;9|01|0|SzDo|4.06||3A/3B;9|00|0|NowA|3.31||3A/3B;9|01|0|NowA|3.31||3A/3B;9|02|0|SkrzA|2.08||3A/3B;9|03|0|SkrzA|2.08||3A/3B;9|02|11|MiJ|3.03||3A/3B;9|03|11|MiJ|3.03||3A/3B;9|04|2|RafZ|2.05||;9|15|13|AntG|SW-1||3A/3B;9|16|13|AntG|SW-1||3A/3B;9|19|19|BrzT|4.37||3B/3C;9|18|9|AnG|4.11||3A/3B;9|18|9|ZabL|4.10||3A/3B;9|18|9|RuMa|4.14||3A/3B;9|18|9|LinP|4.15||3A/3B;9|15|13|OsB|SW-2||;9|16|13|OsB|SW-2||;9|10|3|TarJ|4.01||3A/3B;9|11|3|TarJ|4.01||3A/3B;9|10|3|StaP|2.08||3A/3B;9|10|3|JokA|4.05||3A/3B;9|17|1|AntR|4.37||;9|12|0|SzDo|4.06||3A/3B;9|13|0|SzDo|4.06||3A/3B;9|12|11|MalB|3.02||3A/3B;9|13|11|MalB|3.02||3A/3B;9|14|14|AheS|||;9|12|11|MiJ|3.03||3A/3B;9|13|11|MiJ|3.03||3A/3B;9|12|11|WeB|3.04||3B/3A;9|13|11|WeB|3.04||3B/3A;9|10|3|DyKa|2.04||3A/3B;9|11|3|DyKa|2.04||3A/3B;9|11|0|KozM|3.06||3A/3B;9|11|0|NowA|3.31||3A/3B;9|16|14|BrzT|||;9|24|12|TraJ|4.04||;9|22|7|KajI|4.13||;9|22|15|PioM|4.10||;9|22|15|AheS|4.09||3A/3B;9|23|3|WójS|4.02||3A/3B;9|23|3|TarJ|4.01||3A/3B;9|20|3|StaP|2.08||3A/3B;9|21|3|StaP|2.08||3A/3B;9|28|3|JokA|4.05||3A/3B;9|29|3|JokA|4.05||3A/3B;9|23|3|RusJ|3.06||3A/3B;9|25|10|RafZ|2.04||;9|26|10|RafZ|2.04||;9|21|0|SkrzA|2.05||3A/3B;9|20|11|WalczM|3.05||3A/3B;9|21|11|WalczM|3.05||3A/3B;9|23|3|DyKa|3.31||3A/3B;9|28|0|SkrzA|2.08||3A/3B;9|20|11|MalB|3.03||3A/3B;9|21|11|MalB|3.03||3A/3B;9|27|27|BaR|3.01||;9|30|18|BaJ|4.06||3A/3B;9|32|0|KozM|3.06||3A/3B;9|31|11|WalczM|3.05||3A/3B;9|32|11|WalczM|3.05||3A/3B;9|38|9|AnG|4.11||3A/3B;9|38|9|ZabL|4.10||3A/3B;9|38|9|RuMa|4.14||3A/3B;9|38|9|LinP|4.15||3A/3B;9|39|15|PioM|4.16||;9|39|15|AheS|4.09||3A/3B;9|35|3|WójS|4.02||3A/3B;9|36|3|WójS|4.02||3A/3B;9|35|3|TarJ|4.01||3A/3B;9|36|3|BoM|2.04||3A/3B;9|36|3|RusJ|4.37||3A/3B;9|35|3|RusJ|4.37||3A/3B;9|37|10|RafZ|2.05||;9|34|25|RomA|2.07||;9|32|0|NowA|4.02||3A/3B;9|31|0|NowA|4.02||3A/3B;9|31|0|KozM|3.06||3A/3B;9|33|17|RadK|4.21||;9|33|17|MH|4.20||;9|35|0|SkrzA|2.04||3A/3B;9|31|11|WeB|3.04||3B/3A;9|32|11|WeB|3.04||3B/3A;9|36|0|SzDo|4.06||3A/3B;9|43|12|TraJ|3.01||;9|44|9|AnG|4.11||3A/3B;9|44|9|ZabL|4.10||3A/3B;9|44|9|RuMa|4.14||3A/3B;9|44|9|LinP|4.15||3A/3B;9|46|5|OmeD|SW-2||3A/3B;9|47|5|OmeD|SW-2||3A/3B;9|42|28|NiU|4.15||3A/3B;9|42|28|ZabL|4.10||3A/3B;9|42|28|RuMa|4.14||3A/3B;9|42|28|HerM|4.09||3A/3B;9|46|5|GrzM|SW-1||3A/3B;9|47|5|GrzM|SW-1||3A/3B;9|47|5|RotM|||1A/1B/3A/3B;9|48|5|RotM|||1A/1B/3A/3B;9|46|5|OsB|||3A/3B;9|47|5|OsB|||3A/3B;9|45|14|PieM|||;10|06|12|TraJ|2.05||;10|02|20|RadK|4.21||;10|05|10|ZaJ|2.04||;10|04|3|TarJ|4.01||3C/3D;10|04|3|CU|4.03||3C/3D;10|07|1|AntR|4.37||;10|03|20|RadK|4.21||;10|01|20|MH|3.06||;10|03|0|SzDo|4.06||;10|04|3|DyKa|2.04||3C/3D;10|02|0|SzDo|4.06||;10|04|3|SłuZ|4.02||3C/3D;10|08|27|BaR|3.01||;10|18|12|TraJ|2.06||;10|16|9|ZaAn|4.04||3C/3D;10|15|7|KajI|4.13||;10|17|10|ZaJ|2.04||;10|19|19|BrzT|4.37||3B/3C;10|16|9|AnG|4.11||3C/3D;10|16|9|ZabL|4.10||3C/3D;10|16|9|LinP|4.15||3C/3D;10|15|15|ZemU|4.16||;10|13|13|OsB|SW-1||;10|14|13|OsB|SW-1||;10|13|13|GrzM|SW-4||;10|14|13|GrzM|SW-4||;10|11|0|SzDo|4.06||;10|12|14|PieM|||;10|11|11|MiJ|3.03||3D/3C;10|10|11|MiJ|3.03||3D/3C;10|20|7|KajI|4.11||;10|25|20|MH|4.04||;10|24|10|ZaJ|2.04||;10|22|2|AnG|4.06||;10|20|15|ZemU|4.16||;10|20|15|AheS|4.09||3C/3D;10|26|3|WójS|4.02||3C/3D;10|27|3|WójS|4.02||3C/3D;10|26|3|TarJ|4.01||3C/3D;10|27|3|TarJ|4.01||3C/3D;10|21|3|TarJ|4.01||3C/3D;10|23|4|SaM|4.05||;10|21|3|CU|4.03||3C/3D;10|27|3|DyKa|4.03||3C/3D;10|26|3|DyKa|4.03||3C/3D;10|21|3|DyKa|3.31||3C/3D;10|21|3|SłuZ|4.04||3C/3D;10|26|3|SłuZ|3.31||3C/3D;10|27|3|SłuZ|3.31||3C/3D;10|25|23|RusJ|4.01||3C/3D;10|36|9|ZaAn|4.12||3C/3D;10|37|9|ZaAn|4.12||3C/3D;10|39|18|BaJ|4.01||3C/3D;10|34|20|MH|2.08||;10|35|20|MH|2.08||;10|35|20|RadK|4.21||;10|34|20|RadK|4.21||;10|33|21|MaN|3.05||;10|30|10|ZaJ|2.04||;10|37|9|AnG|4.11||3C/3D;10|36|9|AnG|4.11||3C/3D;10|37|9|ZabL|4.10||3C/3D;10|36|9|ZabL|4.10||3C/3D;10|37|9|LinP|4.15||3C/3D;10|36|9|LinP|4.15||3C/3D;10|38|15|AheS|4.09||3C/3D;10|33|23|RusJ|4.04||3C/3D;10|32|0|SzDo|4.06||;10|31|0|SzDo|4.06||;10|31|11|MiJ|3.03||3D/3C;10|32|11|MiJ|3.03||3D/3C;10|46|5|OmeD|SW-1||3C/3D;10|47|5|OmeD|SW-1||3C/3D;10|41|3|WójS|4.02||3C/3D;10|41|3|TarJ|4.01||3C/3D;10|42|3|TarJ|4.01||3C/3D;10|43|28|AnG|4.11||3C/3D;10|43|28|NiU|4.15||3C/3D;10|43|28|HerM|4.09||3C/3D;10|42|3|CU|4.03||3C/3D;10|44|25|RomA|2.07||;10|46|5|GrzM|SW-2||3C/3D;10|47|5|GrzM|SW-2||3C/3D;10|43|28|RuMa|4.14||3C/3D;10|42|3|DyKa|4.22||3C/3D;10|41|3|DyKa|4.22||3C/3D;10|42|3|SłuZ|4.05||3C/3D;10|41|3|SłuZ|4.05||3C/3D;10|47|5|RotM|||1C/1D/3C/3D;10|48|5|RotM|||1C/1D/3C/3D;10|46|5|OsB|||3C/3D;10|47|5|OsB|||3C/3D;10|45|14|ZemU|||;11|08|12|TraJ|2.05||;11|06|10|ZaJ|2.04||;11|07|10|ZaJ|2.04||;11|02|0|LudP|4.04||;11|03|0|LudP|4.04||;11|04|3|TarJ|4.01||3C/3D;11|09|4|SaM|3.01||;11|04|3|CU|4.03||3C/3D;11|05|25|RomA|2.07||;11|04|3|DyKa|2.04||3C/3D;11|04|3|SłuZ|4.02||3C/3D;11|13|13|AntG|SW-2||;11|14|13|AntG|SW-2||;11|10|22|WoK|4.22||;11|11|22|WoK|4.22||;11|16|9|ZaAn|4.04||3C/3D;11|18|20|ArAg|4.22||;11|16|9|AnG|4.11||3C/3D;11|16|9|ZabL|4.10||3C/3D;11|16|9|LinP|4.15||3C/3D;11|13|13|Zeman|SW-3||;11|14|13|Zeman|SW-3||;11|15|1|AntR|4.37||;11|17|20|ArAg|4.22||;11|12|14|ArAg|||;11|11|11|MiJ|3.03||3D/3C;11|10|11|MiJ|3.03||3D/3C;11|24|2|ArAg|3.01||;11|28|21|MaN|3.04||;11|22|10|ZaJ|2.04||;11|23|10|ZaJ|2.04||;11|20|15|AheS|4.09||3C/3D;11|26|3|WójS|4.02||3C/3D;11|27|3|WójS|4.02||3C/3D;11|26|3|TarJ|4.01||3C/3D;11|27|3|TarJ|4.01||3C/3D;11|21|3|TarJ|4.01||3C/3D;11|21|3|CU|4.03||3C/3D;11|27|3|DyKa|4.03||3C/3D;11|26|3|DyKa|4.03||3C/3D;11|21|3|DyKa|3.31||3C/3D;11|21|3|SłuZ|4.04||3C/3D;11|26|3|SłuZ|3.31||3C/3D;11|27|3|SłuZ|3.31||3C/3D;11|25|0|LudP|4.20||;11|25|23|RusJ|4.01||3C/3D;11|31|22|WoK|4.22||;11|36|9|ZaAn|4.12||3C/3D;11|37|9|ZaAn|4.12||3C/3D;11|39|18|BaJ|4.01||3C/3D;11|35|20|ArAg|4.22||;11|34|20|ArAg|4.22||;11|37|9|AnG|4.11||3C/3D;11|36|9|AnG|4.11||3C/3D;11|37|9|ZabL|4.10||3C/3D;11|36|9|ZabL|4.10||3C/3D;11|37|9|LinP|4.15||3C/3D;11|36|9|LinP|4.15||3C/3D;11|38|15|PaA|4.16||;11|35|0|LudP|4.04||;11|38|7|KajI|4.13||;11|38|15|AheS|4.09||3C/3D;11|32|22|WoK|4.22||;11|34|0|LudP|4.04||;11|33|23|RusJ|4.04||3C/3D;11|33|17|ArAg|4.22||;11|31|11|MiJ|3.03||3D/3C;11|32|11|MiJ|3.03||3D/3C;11|30|27|BaR|3.01||;11|44|12|TraJ|3.01||;11|46|5|OmeD|SW-1||3C/3D;11|47|5|OmeD|SW-1||3C/3D;11|40|7|KajI|4.13||;11|41|3|WójS|4.02||3C/3D;11|41|3|TarJ|4.01||3C/3D;11|42|3|TarJ|4.01||3C/3D;11|43|28|AnG|4.11||3C/3D;11|43|28|NiU|4.15||3C/3D;11|43|28|HerM|4.09||3C/3D;11|42|3|CU|4.03||3C/3D;11|46|5|GrzM|SW-2||3C/3D;11|47|5|GrzM|SW-2||3C/3D;11|43|28|RuMa|4.14||3C/3D;11|42|3|DyKa|4.22||3C/3D;11|41|3|DyKa|4.22||3C/3D;11|42|3|SłuZ|4.05||3C/3D;11|41|3|SłuZ|4.05||3C/3D;11|47|5|RotM|||1C/1D/3C/3D;11|48|5|RotM|||1C/1D/3C/3D;11|46|5|OsB|||3C/3D;11|47|5|OsB|||3C/3D;11|46|15|PaA|4.20||;11|47|15|PaA|4.20||;11|45|14|PieM|||;12|05|13|Zeman|SW-3||;12|06|13|Zeman|SW-3||;12|05|13|AntG|SW-1||4A/4B;12|06|13|AntG|SW-1||4A/4B;12|02|9|RuMa|4.14||4A/4B;12|03|9|RuMa|4.14||4A/4B;12|02|9|ZabL|4.10||4A/4B;12|03|9|ZabL|4.10||4A/4B;12|02|9|AnG|4.11||4A/4B;12|03|9|AnG|4.11||4A/4B;12|07|15|PaA|4.01||4A/4B/4C/4D;12|08|15|PaA|4.01||4A/4B/4C/4D;12|02|9|NiU|4.15||4A/4B;12|03|9|NiU|4.15||4A/4B;12|04|14|AheS|||;12|06|14|AntG|||;12|14|3|BoM|4.04||4A/4B;12|15|3|BoM|4.04||4A/4B;12|11|3|StaP|2.08||4A/4B;12|15|3|WójS|4.02||4A/4B;12|11|3|WójS|4.02||4A/4B;12|13|0|KozM|3.06||4A/4B;12|11|3|JokA|4.05||4A/4B;12|14|3|JokA|4.05||4A/4B;12|15|3|JokA|4.05||4A/4B;12|14|3|CU|4.03||4A/4B;12|13|0|LudP|4.04||4A/4B;12|12|0|LudP|4.04||4A/4B;12|12|0|NowA|3.31||4A/4B;12|13|0|NowA|3.31||4A/4B;12|12|0|KozM|3.06||4A/4B;12|22|2|RuMa|2.06||;12|23|9|RuMa|4.14||4A/4B;12|23|9|ZabL|4.10||4A/4B;12|23|9|AnG|4.11||4A/4B;12|25|10|SygM|2.05||;12|24|10|SygM|2.05||;12|21|15|ZemU|4.16||;12|26|11|DrJ|3.03||;12|27|11|DrJ|3.03||;12|23|9|NiU|4.16||4A/4B;12|26|11|WalczM|3.05||;12|27|11|WalczM|3.05||;12|32|3|StaP|2.08||4A/4B;12|32|3|JokA|4.05||4A/4B;12|31|3|JokA|4.05||4A/4B;12|30|3|JokA|4.05||4A/4B;12|32|3|CU|4.03||4A/4B;12|31|3|CU|4.03||4A/4B;12|30|0|KozM|3.06||4A/4B;12|31|0|LudP|4.04||4A/4B;12|30|0|NowA|4.02||4A/4B;12|36|5|Zeman|SW-2||4A/4B;12|37|5|Zeman|SW-2||4A/4B;12|36|5|GrzM|SW-1||4A/4B;12|37|5|GrzM|SW-1||4A/4B;12|33|12|TraJ|4.06||;12|34|11|DrJ|3.04||;12|34|11|WalczM|3.05||;12|35|14|RuMa|||;12|42|3|BoM|4.20||4A/4B;12|44|10|SygM|2.04||;12|43|10|SygM|2.04||;12|46|7|PieM|4.12||;12|47|7|PieM|4.12||;12|42|3|StaP|2.08||4A/4B;12|42|3|WójS|4.02||4A/4B;12|41|0|KozM|3.06||4A/4B;12|46|15|ZemU|4.16||;12|40|18|BaJ|4.06||4A/4B/4C/4D;12|45|28|NiU|4.15||4A/4B;12|45|28|ZabL|4.10||4A/4B;12|45|28|AnG|4.11||4A/4B;12|41|0|LudP|4.04||4A/4B;12|41|0|NowA|3.31||4A/4B;12|45|28|RuMa|4.14||4A/4B;12|49|5|RotM|||4A/4B;12|410|5|RotM|||4A/4B;13|05|13|AntG|SW-1||4A/4B;13|06|13|AntG|SW-1||4A/4B;13|02|9|RuMa|4.14||4A/4B;13|03|9|RuMa|4.14||4A/4B;13|02|9|ZabL|4.10||4A/4B;13|03|9|ZabL|4.10||4A/4B;13|02|9|AnG|4.11||4A/4B;13|03|9|AnG|4.11||4A/4B;13|07|15|PaA|4.01||4A/4B/4C/4D;13|08|15|PaA|4.01||4A/4B/4C/4D;13|07|15|AheS|4.09||;13|08|15|AheS|4.09||;13|01|22|FeM|4.23||;13|05|13|GrzM|SW-2||;13|06|13|GrzM|SW-2||;13|02|9|NiU|4.15||4A/4B;13|03|9|NiU|4.15||4A/4B;13|01|11|WalczM|3.05||;13|04|14|ArAg|||;13|06|14|StaP|||;13|14|3|BoM|4.04||4A/4B;13|15|3|BoM|4.04||4A/4B;13|16|7|KajI|4.13||;13|11|3|StaP|2.08||4A/4B;13|15|3|WójS|4.02||4A/4B;13|11|3|WójS|4.02||4A/4B;13|13|0|KozM|3.06||4A/4B;13|13|20|MH|4.20||;13|14|20|MH|4.20||;13|11|3|JokA|4.05||4A/4B;13|15|3|StaP|2.08||;13|14|3|JokA|4.05||4A/4B;13|15|3|JokA|4.05||4A/4B;13|14|3|CU|4.03||4A/4B;13|13|0|LudP|4.04||4A/4B;13|12|0|LudP|4.04||4A/4B;13|12|0|NowA|3.31||4A/4B;13|13|0|NowA|3.31||4A/4B;13|12|0|KozM|3.06||4A/4B;13|22|10|RafZ|2.05||;13|23|9|RuMa|4.14||4A/4B;13|23|9|ZabL|4.10||4A/4B;13|23|9|AnG|4.11||4A/4B;13|20|19|BrzT|4.37||;13|21|7|KajI|4.13||;13|24|22|FeM|4.23||;13|25|22|FeM|4.23||;13|24|11|WalczM|3.05||;13|25|11|WalczM|3.05||;13|26|3|StaP|2.08||;13|23|9|NiU|4.16||4A/4B;13|33|10|RafZ|2.05||;13|34|2|StaP|4.01||;13|32|3|StaP|2.08||4A/4B;13|30|20|MH|4.20||;13|32|3|JokA|4.05||4A/4B;13|31|3|JokA|4.05||4A/4B;13|30|3|JokA|4.05||4A/4B;13|32|3|CU|4.03||4A/4B;13|31|3|CU|4.03||4A/4B;13|32|3|RusJ|2.05||;13|31|3|RusJ|2.05||;13|30|0|KozM|3.06||4A/4B;13|31|0|LudP|4.04||4A/4B;13|30|0|NowA|4.02||4A/4B;13|36|5|Zeman|SW-2||4A/4B;13|37|5|Zeman|SW-2||4A/4B;13|36|5|GrzM|SW-1||4A/4B;13|37|5|GrzM|SW-1||4A/4B;13|35|14|RomA|||;13|44|10|RafZ|2.05||;13|43|10|RafZ|2.05||;13|42|3|BoM|4.20||4A/4B;13|42|3|StaP|2.08||4A/4B;13|42|3|WójS|4.02||4A/4B;13|41|0|KozM|3.06||4A/4B;13|40|18|BaJ|4.06||4A/4B/4C/4D;13|41|3|StaP|2.08||;13|42|3|RusJ|4.12||;13|45|28|NiU|4.15||4A/4B;13|45|28|ZabL|4.10||4A/4B;13|45|28|AnG|4.11||4A/4B;13|41|0|LudP|4.04||4A/4B;13|41|0|NowA|3.31||4A/4B;13|45|28|RuMa|4.14||4A/4B;13|46|12|TraJ|3.01||;13|49|5|RotM|||4A/4B;13|410|5|RotM|||4A/4B;14|03|13|Zeman|SW-1||;14|04|13|Zeman|SW-1||;14|05|9|ZabL|4.10||4C/4D;14|06|9|ZabL|4.10||4C/4D;14|05|9|NiU|4.15||4C/4D;14|06|9|NiU|4.15||4C/4D;14|07|15|PaA|4.01||4A/4B/4C/4D;14|08|15|PaA|4.01||4A/4B/4C/4D;14|07|15|ZemU|4.16||;14|05|9|RuMa|4.14||4C/4D;14|06|9|RuMa|4.14||4C/4D;14|03|13|GrzM|SW-4||;14|04|13|GrzM|SW-4||;14|06|9|AnG|4.11||4C/4D;14|05|9|AnG|4.11||4C/4D;14|02|14|ZemU|||;14|12|3|CU|4.03||4C/4D;14|13|3|CU|4.03||4C/4D;14|11|3|CU|4.03||4C/4D;14|12|3|StaP|2.08||4C/4D;14|13|3|StaP|2.08||4C/4D;14|13|3|JokA|4.05||4C/4D;14|12|3|JokA|4.05||4C/4D;14|10|0|LudP|4.04||4C/4D;14|11|0|LudP|4.04||4C/4D;14|15|10|ZaJ|2.04||;14|14|10|ZaJ|2.04||;14|16|12|TraJ|2.06||;14|11|11|MalB|3.02||;14|12|3|SłuZ|2.07||4C/4D;14|13|3|SłuZ|2.07||4C/4D;14|24|9|ZabL|4.10||4C/4D;14|24|9|NiU|4.16||4C/4D;14|25|3|CU|4.03||4C/4D;14|22|11|MalB|3.03||;14|23|11|MalB|3.03||;14|26|3|JokA|4.05||4C/4D;14|25|3|JokA|4.05||4C/4D;14|27|3|JokA|4.05||4C/4D;14|28|3|RusJ|2.07||4C/4D;14|27|3|RusJ|2.07||4C/4D;14|25|0|SzDo|4.06||4C/4D;14|26|0|SzDo|4.06||4C/4D;14|24|9|RuMa|4.14||4C/4D;14|24|9|AnG|4.11||4C/4D;14|25|0|KozM|3.06||4C/4D;14|26|0|KozM|3.06||4C/4D;14|21|10|ZaJ|2.04||;14|22|11|WalczM|3.05||;14|23|11|WalczM|3.05||;14|20|3|SłuZ|4.04||4C/4D;14|31|2|AntR|4.37||;14|33|3|CU|4.03||4C/4D;14|34|3|CU|4.03||4C/4D;14|33|3|StaP|2.08||4C/4D;14|33|3|JokA|4.05||4C/4D;14|34|3|RusJ|4.37||4C/4D;14|36|5|GrzM|SW-1||4C/4D;14|37|5|GrzM|SW-1||4C/4D;14|33|0|NowA|4.23||4C/4D;14|34|0|NowA|4.23||4C/4D;14|30|11|WalczM|3.05||;14|32|10|ZaJ|2.04||;14|34|3|SłuZ|4.05||4C/4D;14|36|5|Zeman|||4C/4D;14|37|5|Zeman|||4C/4D;14|35|14|RomA|||;14|44|15|ZemU|4.16||;14|45|7|KajI|4.13||;14|44|7|KajI|4.13||;14|41|28|AnG|4.11||4C/4D;14|40|18|BaJ|4.06||4A/4B/4C/4D;14|42|0|LudP|4.04||4C/4D;14|43|0|LudP|4.04||4C/4D;14|42|0|KozM|3.06||4C/4D;14|43|0|KozM|3.06||4C/4D;14|41|28|HerM|4.09||4C/4D;14|41|28|RuMa|4.14||4C/4D;14|41|28|ZabL|4.10||4C/4D;14|42|0|SzDo|4.06||4C/4D;14|43|0|SzDo|4.06||4C/4D;14|46|3|SłuZ|4.05||4C/4D;14|47|3|SłuZ|4.05||4C/4D;14|43|0|NowA|3.31||4C/4D;14|42|0|NowA|3.31||4C/4D;15|03|13|AntG|SW-2||;15|04|13|AntG|SW-2||;15|05|9|ZabL|4.10||4C/4D;15|06|9|ZabL|4.10||4C/4D;15|05|9|NiU|4.15||4C/4D;15|06|9|NiU|4.15||4C/4D;15|07|15|PaA|4.01||4A/4B/4C/4D;15|08|15|PaA|4.01||4A/4B/4C/4D;15|01|20|ArAg|4.22||;15|05|9|RuMa|4.14||4C/4D;15|06|9|RuMa|4.14||4C/4D;15|03|13|OsB|SW-3||;15|04|13|OsB|SW-3||;15|06|9|AnG|4.11||4C/4D;15|05|9|AnG|4.11||4C/4D;15|02|14|MH|||;15|16|7|PieM|4.12||;15|15|7|PieM|4.12||;15|12|3|CU|4.03||4C/4D;15|13|3|CU|4.03||4C/4D;15|16|15|AheS|4.09||;15|15|15|AheS|4.09||;15|11|20|MH|4.20||;15|11|3|CU|4.03||4C/4D;15|12|3|StaP|2.08||4C/4D;15|13|3|StaP|2.08||4C/4D;15|13|3|JokA|4.05||4C/4D;15|12|3|JokA|4.05||4C/4D;15|10|0|LudP|4.04||4C/4D;15|11|0|LudP|4.04||4C/4D;15|14|12|TraJ|2.06||;15|12|3|SłuZ|2.07||4C/4D;15|13|3|SłuZ|2.07||4C/4D;15|24|9|ZabL|4.10||4C/4D;15|24|9|NiU|4.16||4C/4D;15|21|10|StaK|2.06||;15|25|3|CU|4.03||4C/4D;15|22|20|ArAg|4.22||;15|23|20|ArAg|4.22||;15|23|20|MH|4.20||;15|22|20|MH|4.20||;15|26|3|JokA|4.05||4C/4D;15|25|3|JokA|4.05||4C/4D;15|27|3|JokA|4.05||4C/4D;15|28|3|RusJ|2.07||4C/4D;15|27|3|RusJ|2.07||4C/4D;15|25|0|SzDo|4.06||4C/4D;15|26|0|SzDo|4.06||4C/4D;15|24|9|RuMa|4.14||4C/4D;15|24|9|AnG|4.11||4C/4D;15|25|0|KozM|3.06||4C/4D;15|26|0|KozM|3.06||4C/4D;15|20|3|SłuZ|4.04||4C/4D;15|31|2|AntG|2.06||;15|32|10|StaK|2.06||;15|33|3|CU|4.03||4C/4D;15|34|3|CU|4.03||4C/4D;15|33|3|StaP|2.08||4C/4D;15|33|3|JokA|4.05||4C/4D;15|34|3|RusJ|4.37||4C/4D;15|36|5|GrzM|SW-1||4C/4D;15|37|5|GrzM|SW-1||4C/4D;15|33|0|NowA|4.23||4C/4D;15|34|0|NowA|4.23||4C/4D;15|34|3|SłuZ|4.05||4C/4D;15|36|5|Zeman|||4C/4D;15|37|5|Zeman|||4C/4D;15|35|14|RuMa|||;15|45|10|StaK|2.06||;15|44|10|StaK|2.06||;15|41|28|AnG|4.11||4C/4D;15|40|18|BaJ|4.06||4A/4B/4C/4D;15|42|0|LudP|4.04||4C/4D;15|43|0|LudP|4.04||4C/4D;15|42|0|KozM|3.06||4C/4D;15|43|0|KozM|3.06||4C/4D;15|41|28|HerM|4.09||4C/4D;15|41|28|RuMa|4.14||4C/4D;15|41|28|ZabL|4.10||4C/4D;15|42|0|SzDo|4.06||4C/4D;15|43|0|SzDo|4.06||4C/4D;15|46|3|SłuZ|4.05||4C/4D;15|47|3|SłuZ|4.05||4C/4D;15|43|0|NowA|3.31||4C/4D;15|42|0|NowA|3.31||4C/4D","tn":{}},"next":null};
+const CFG={"id":"alopwr","nazwa":"ALO PWr","rzym":"ALO","pelna":"Akademickie Liceum Ogólnokształcące Politechniki Wrocławskiej","strona":"https://liceum.pwr.edu.pl/strefa-ucznia/plan-lekcji/","sale":"auto","grupy":{},"url":"https://pieterekxd123.github.io/Plany-Lekcji/alopwr/"};
+const DAYS=["Poniedziałek","Wtorek","Środa","Czwartek","Piątek"],DS=["Pn","Wt","Śr","Cz","Pt"];
+const NAMES={"j.angielski":"j. angielski","j.niemiecki":"j. niemiecki","j.polski":"j. polski","j.francuski":"j. francuski","j.hiszpański":"j. hiszpański","j.rosyjski":"j. rosyjski","EdB":"edukacja dla bezp.","GW":"godz. wychowawcza","EZ":"edukacja zdrowotna","w_dziennik":"warsztaty dziennikarskie","w_medial.":"warsztaty medialne","w_plast.":"warsztaty plastyczne","rys.arch.":"rysunek architekt.","BiZ":"biznes i zarządzanie","D_Zaw.":"doradztwo zawodowe"};
+// skróty przedmiotów z planów w PDF (aSc, Dobry Plan) – pełne nazwy
+const ABBR={"jpol":"j. polski","j.p":"j. polski","pol":"j. polski","jang":"j. angielski","j.a":"j. angielski","ang":"j. angielski","ang-k":"j. angielski (konw.)","jniem":"j. niemiecki","jnie":"j. niemiecki","j.n":"j. niemiecki","niem":"j. niemiecki","hisz":"j. hiszpański","jhis":"j. hiszpański","jfr":"j. francuski","mat":"matematyka","mat+":"matematyka+","fiz":"fizyka","che":"chemia","chem":"chemia","ch":"chemia","bio":"biologia","biol":"biologia","geo":"geografia","his":"historia","hist":"historia","wos":"WOS","wospo":"WOS","inf":"informatyka","wf":"WF","wfiz":"WF","wf-f":"WF","rel":"religia","ety":"etyka","fil":"filozofia","filo":"filozofia","edb":"edukacja dla bezp.","edbez":"edukacja dla bezp.","ezdr":"edukacja zdrowotna","e.zdr":"edukacja zdrowotna","ez":"edukacja zdrowotna","eoby":"edukacja obywatelska","eo":"edukacja obywatelska","biz":"biznes i zarządzanie","bizar":"biznes i zarządzanie","zzwyc":"godz. wychowawcza","gw":"godz. wychowawcza","gzw":"godz. wychowawcza","pla":"plastyka","muz":"muzyka"};
+const nm=b=>{if(NAMES[b])return NAMES[b];const k=b.toLowerCase();if(ABBR[k])return ABBR[k];let m=k.match(/^(.+)-r$/);if(m&&ABBR[m[1]])return ABBR[m[1]]+" (rozsz.)";if(/^wf\d/.test(k))return"WF";return b};
+// kolory przedmiotów rozpoznawane po nazwie (każda szkoła nazywa je trochę inaczej)
+const HUES=[[/^mat/i,"#2f6bff"],[/^fiz(?!ycz)|^fizyka/i,"#0a8f8f"],[/^chem/i,"#7a3ff2"],[/^biol/i,"#2c9c4a"],[/^geog/i,"#9a7b1a"],[/^hist|^wos|wiedza o sp/i,"#b5462f"],[/polsk/i,"#e4002b"],[/angiel|^ang\b/i,"#d17a00"],[/niemie|francu|hiszpa|rosyj|włos|łaci|^niem/i,"#c45a8a"],[/^inf/i,"#2a7fbf"],[/^wf\b|wych.*fiz|^w-f/i,"#5b8a2f"],[/^relig|^etyk/i,"#888"]];
+const TN={};
+const surn=c=>{const n=TN[c];if(!n)return c;const p=n.replace('?','').split(' ');return p[p.length-1]+(n.endsWith('?')?'?':'')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sp=(raw,q)=>{const m=raw.match(/^(.*?)-(\d\/\d)$/);const b=m?m[1]:raw;return{base:b,name:nm(b),grp:m?m[2]:(q||"")}};
+
+// zajęcia międzyoddziałowe bez nauczyciela w planie szkoły, przypisane ręcznie wg przedmiotu
+const GROUP_T=CFG.grupy||{};
+const coll=new Intl.Collator('pl',{numeric:true});
+const lastName=c=>{const n=(TN[c]||"").replace("?","").trim();return n?n.split(" ").slice(-1)[0]:""};
+// sale: układ LO XIII (nowy/stary blok) albo ogólny – według pierwszej cyfry numeru sali (piętro)
+const OLD_GROUND=["1","2","3","4","5","6","7","03","004","A02","G06"];
+const groupRooms=R=>{
+ if(CFG.sale=="lo13"){const nb={},sb={},other=[];
+  R.forEach(r=>{if(OLD_GROUND.includes(r))(sb[0]=sb[0]||[]).push(r);
+    else if(/^\d{3}$/.test(r))(nb[r[0]]=nb[r[0]]||[]).push(r);
+    else if(/^sg/i.test(r))(nb[1]=nb[1]||[]).push(r);
+    else if(/^\d{2}$/.test(r))(sb[r[0]]=sb[r[0]]||[]).push(r);
+    else other.push(r)});
+  const fl=k=>+k==0?"Parter i piwnica":k+". piętro";
+  const out=o=>Object.keys(o).sort((a,b)=>a-b).map(k=>[fl(k),o[k].sort(coll.compare)]);
+  const g=[["Nowy blok",out(nb)],["Stary blok",out(sb)]];if(other.length)g.push(["Inne",[["",other]]]);return g}
+ const three=R.filter(r=>/^\d{3}$/.test(r)).length>R.length/2;
+ if(!three)return[["Sale",[["",R.filter(r=>/^\d/.test(r))],["Inne",R.filter(r=>!/^\d/.test(r))]].filter(x=>x[1].length)]];
+ const fl={},other=[];R.forEach(r=>{if(/^\d{3}$/.test(r))(fl[r[0]]=fl[r[0]]||[]).push(r);else other.push(r)});
+ const g=[["Sale",Object.keys(fl).sort().map(k=>[+k==0?"Parter":k+". piętro",fl[k]])]];if(other.length)g[0][1].push(["Inne",other]);return g};
+// --- wersje planu: data w telefonie decyduje, czy przyszły plan już obowiązuje
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtShort=iso=>{const [y,m,d]=iso.split("-");return `${+d}.${m}`};
+let ACT,UP;            // ACT = plan obowiązujący dziś, UP = plan przyszły (albo null)
+function pickVersions(){if(DATA.next&&DATA.next.from&&DATA.next.from<=todayISO()){ACT=DATA.next;UP=null}else{ACT=DATA.cur;UP=DATA.next}}
+let SUBJ,CL,HRS,HN,LS,T,R,TABS,TS,ROOM_GROUPS,VER="cur";
+function setDS(v){
+  const d=v=="next"&&UP?UP:ACT;VER=v=="next"&&UP?"next":"cur";
+  SUBJ=d.subj;CL=d.cl;HRS=d.hrs;HN=d.hn||HRS.map((x,i)=>String(i+1));
+  LS=d.raw?d.raw.split(';').map(x=>{const [c,dh,s,n,r,g,q]=x.split('|');const S=sp(SUBJ[+s],q);return{c:+c,d:+dh[0],h:+dh.slice(1),s:S,n:n||(g&&GROUP_T[S.base])||"",r,g}}):[];
+  const uniq=f=>[...new Set(LS.map(f).filter(Boolean))].sort(coll.compare);
+  T=uniq(l=>l.n);R=uniq(l=>l.r);
+  TABS=[["k","Klasy",CL],["n","Nauczyciele",T],["s","Sale",R]];
+  TS=[...T].sort((a,b)=>{const x=lastName(a),y=lastName(b);if(!!x!=!!y)return x?-1:1;return coll.compare(x||a,y||b)});
+  ROOM_GROUPS=groupRooms(R);
+  document.getElementById("valid").textContent=(VER=="next"?"NOWY plan · ":"")+"obowiązuje od "+d.valid;
+}
+pickVersions();setDS("cur");
+const $=id=>document.getElementById(id);
+const ZGL_URL="https://plan-lo13-zgloszenia.piotr-piec.workers.dev/zgloszenie";
+const YR=c=>(c.match(/\d/)||[c[0]])[0];
+let state={tab:"k",key:CL[0],day:null,ptab:"k",yr:null,open:false};
+
+const link=(t,v)=>{const list=TABS.find(x=>x[0]==t)[2];const txt=t=="n"?surn(v):v;const ti=t=="n"&&TN[v]?` title="${esc(v+" – "+TN[v])}"`:"";return `<a href="#${t}-${list.indexOf(v)}"${ti}>${esc(txt)}</a>`};
+const color=b=>{const k=(HUES.find(([re])=>re.test(nm(b)))||[,"#777"])[1];return `--k:${k};--c:color-mix(in srgb,${k} 9%,var(--bg))`};
+
+function items(tab,key){
+  let sel;
+  if(tab=="k"){const ci=CL.indexOf(key);sel=LS.filter(l=>l.c==ci)}
+  else if(tab=="n")sel=LS.filter(l=>l.n==key);
+  else if(tab=="s")sel=LS.filter(l=>l.r==key);
+  const grid=Array.from({length:5},()=>Array.from({length:HRS.length},()=>[]));
+  if(tab=="k"){sel.forEach(l=>grid[l.d][l.h].push({b:l.s.base,t:l.s.name,g:l.s.grp?(/^gr/i.test(l.s.grp)?l.s.grp:"gr. "+l.s.grp):"",info:[l.n?link("n",l.n):l.g?`<span class=g>${esc(l.g)} · gr. międzyoddz.</span>`:"",`<span class=r>${link("s",l.r)}</span>`]}))}
+  else{
+    const m=new Map();
+    sel.forEach(l=>{const k=[l.d,l.h,l.s.base,l.r,l.n].join('|');if(!m.has(k))m.set(k,{d:l.d,h:l.h,b:l.s.base,t:l.s.name,r:l.r,n:l.n,cls:[],grp:new Set()});const e=m.get(k);e.cls.push(CL[l.c]);if(l.s.grp)e.grp.add(l.s.grp)});
+    m.forEach(e=>{const info=[e.cls.map(c=>link("k",c)).join(", ")];
+      if(tab=="s"&&e.n)info.push(link("n",e.n));
+      if(tab!="s")info.push(`<span class=r>${link("s",e.r)}</span>`);
+      grid[e.d][e.h].push({b:e.b,t:e.t,g:e.grp.size==1&&e.cls.length==1?(/^gr/i.test([...e.grp][0])?[...e.grp][0]:"gr. "+[...e.grp][0]):"",info})});
+  }
+  return {grid,count:sel.length};
+}
+const cellHTML=arr=>arr.map(x=>`<span class=L style="${color(x.b)}"><span class=s>${esc(x.t)}</span>${x.g?`<span class=g>${esc(x.g)}</span>`:""}<span class=i>${x.info.filter(Boolean).join("")}</span></span>`).join("");
+
+function nowInfo(){const d=new Date();const wd=(d.getDay()+6)%7;const mins=d.getHours()*60+d.getMinutes();
+  if(wd>4)return{day:-1,h:-1};let h=-1,next=false;
+  for(let i=0;i<HRS.length;i++){const [a,b]=HRS[i].split('–').map(t=>{const [x,y]=t.split(':');return +x*60+ +y});if(mins<a){h=i;next=true;break}if(mins<=b){h=i;break}}
+  return{day:wd,h,next,clock:d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}}
+
+function renderVers(){const v=$("vers");if(!UP){v.hidden=true;v.innerHTML="";return}
+  v.hidden=false;
+  v.innerHTML=`<button data-v="cur" aria-pressed="${VER=="cur"}">Aktualny<small>od ${esc(ACT.valid)}</small></button><button data-v="next" aria-pressed="${VER=="next"}">NOWY plan<small>od ${esc(UP.valid)}</small></button>`}
+function switchVer(v){
+  const t=state.tab,key=state.key;setDS(v);
+  const list=TABS.find(x=>x[0]==t)[2];let i=list.indexOf(key);if(i<0){i=0}
+  state.key=list[i];state.open=false;
+  try{history.replaceState(null,"",`#${t}-${i}`)}catch(e){}
+  renderPicker();render();
+}
+function renderPicker(){
+  renderVers();
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k==state.ptab}" data-t="${k}">${l}</button>`).join("");
+  const pre={k:"Klasa",n:"Nauczyciel",s:"Sala"}[state.tab];
+  const nm=state.tab=="n"&&TN[state.key]?TN[state.key]+" ("+state.key+")":state.key;
+  $("sellabel").innerHTML=`<small>${pre}</small><b>${esc(nm)}</b>`;
+  $("selbtn").setAttribute("aria-expanded",state.open);
+  $("selar").textContent=state.open?"ZAMKNIJ ▴":"ZMIEŃ ▾";
+  let p=$("panel");
+  if(!state.open){p.classList.remove("open");p.dataset.pt="";return}
+  const pt=state.ptab;
+  // nowa lista (inna zakładka albo ponowne otwarcie): świeży element = brak pędu przewijania, start od góry
+  if(p.dataset.pt!==pt||!p.classList.contains("open")){const n=p.cloneNode(false);p.replaceWith(n);p=n;p.scrollTop=0;p.dataset.pt=pt}
+  p.classList.add("open");
+  let h="";
+  if(pt=="k"){
+    const yrs=[...new Set(CL.map(YR))];
+    if(!state.yr)state.yr=state.tab=="k"?YR(state.key):yrs[0];
+    h=`<div class=lbl>Rocznik</div><div class=years>${yrs.map(y=>`<button data-y="${y}" aria-pressed="${y==state.yr}">${y}<small>klasy ${y}</small></button>`).join("")}</div>`+
+      `<div class=lbl>Klasa</div><div class=opts>${CL.map((c,i)=>YR(c)==state.yr?`<a href="#k-${i}" aria-current="${state.tab=="k"&&c==state.key}">${esc(c.toUpperCase())}</a>`:"").join("")}</div>`;
+  }else if(pt=="n"){
+    const q=(p.querySelector("#q")||{}).value||"";
+    h=`<input id=q type=search placeholder="Szukaj: nazwisko lub skrót" autocomplete=off value="${esc(q)}"><div class="opts tch" id=tlist></div>`;
+  }else{
+    const btn=r=>`<a href="#s-${R.indexOf(r)}" aria-current="${state.tab=="s"&&r==state.key}">${esc(r)}</a>`;
+    h=ROOM_GROUPS.map(([blok,floors])=>`<div class=blok>${esc(blok)}</div>`+floors.map(([fl,rs])=>`<div class=lbl>${esc(fl)}</div><div class=opts>${rs.map(btn).join("")}</div>`).join("")).join("");
+  }
+  p.innerHTML=h;
+  if(pt=="n")renderTeachers();
+}
+function renderTeachers(){
+  const q=($("q")?$("q").value:"").trim().toLowerCase();
+  let h="",unk=false;
+  TS.forEach(c=>{const n=TN[c]||"";if(q&&!c.toLowerCase().includes(q)&&!n.toLowerCase().includes(q))return;
+    if(!n&&!unk){unk=true;h+=`<div class=lbl style="grid-column:1/-1">Nazwisko nieznane</div>`}
+    h+=`<a href="#n-${T.indexOf(c)}" aria-current="${state.tab=="n"&&c==state.key}">${esc(n?n.replace("?"," ?"):c)}<small>${n?esc(c):"—"}</small></a>`});
+  h=(h||`<div class=none>Brak wyników</div>`)+`<button type=button class=zgl data-zgl="">Brakuje kogoś albo nazwisko jest błędne? <b>Zgłoś nauczyciela</b></button>`;
+  $("tlist").innerHTML=h;
+}
+function render(){
+  const t=state.tab;
+  const {grid,count}=items(t,state.key);
+  let last=-1;grid.forEach(d=>d.forEach((c,h)=>{if(c.length&&h>last)last=h}));
+  const slots=new Set();grid.forEach((d,di)=>d.forEach((c,h)=>{if(c.length)slots.add(di+"-"+h)}));
+  const pre={k:"Klasa",n:"Nauczyciel",s:"Sala"}[t];
+  $("title").textContent=state.key;
+  $("meta").innerHTML=(t=="n"?`<b>${esc(TN[state.key]?TN[state.key].replace("?"," (niepotwierdzone)"):"nazwisko nieznane")}</b> · `:"")+`${pre} · <b>${slots.size}</b> godz. lekcyjnych w tygodniu`+(t=="n"&&LS.some(l=>l.g)&&!Object.values(GROUP_T).includes(state.key)?" (bez grup międzyoddziałowych)":"")+(t=="n"?` · <button type=button class=rep data-zgl="${esc(state.key)}">${TN[state.key]?"Błąd w nazwisku? Zgłoś":"Znasz nazwisko? Zgłoś"}</button>`:"");
+  const now=VER=="next"?{day:-1,h:-1}:nowInfo();
+  if(now.day>=0&&now.h>=0){const c=grid[now.day][now.h];$("now").innerHTML=`<b>${now.clock}</b> · `+(now.next?"Następna lekcja":"Teraz")+` (${HN[now.h]}., ${HRS[now.h]}): `+(c.length?c.map(x=>`<b>${esc(x.t)}</b>${x.g?" "+esc(x.g):""}`).join(" / "):"okienko / wolne")}else $("now").innerHTML="";
+  if(VER=="next")$("now").innerHTML=`<b>NOWY plan</b> – zacznie obowiązywać od ${esc(UP.valid.replace(/\.$/,""))}. Aktualny plan wybierzesz przyciskiem „Aktualny” u góry.`;
+  const rows=Math.max(last+1,1);
+  let h=`<thead><tr><th class=h>Lekcja</th>${DAYS.map((d,i)=>`<th class="${i==now.day?"today":""}">${d}</th>`).join("")}</tr></thead><tbody>`;
+  for(let r=0;r<rows;r++){h+=`<tr><td class=h><span class=num>${HN[r]}</span><span class=time>${HRS[r]}</span></td>`+grid.map((d,di)=>`<td class="${di==now.day&&r==now.h?"cur":""}">${cellHTML(d[r])}</td>`).join("")+"</tr>"}
+  $("tt").innerHTML=count?h+"</tbody>":`<tbody><tr><td class=empty>Brak lekcji.</td></tr></tbody>`;
+  if(state.day==null)state.day=now.day>=0?now.day:0;
+  $("days").innerHTML=DS.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==state.day}" class="${i==now.day?"today":""}">${d}</button>`).join("");
+  const dl=grid[state.day];let dlast=-1;dl.forEach((c,i)=>{if(c.length)dlast=i});
+  let m="";for(let r=0;r<=dlast;r++)m+=`<div class="row ${state.day==now.day&&r==now.h?"cur":""}"><div><span class=num>${HN[r]}</span><span class=time>${HRS[r]}</span></div><div>${dl[r].length?cellHTML(dl[r]):"<div class=free>—</div>"}</div></div>`;
+  $("daylist").innerHTML=m||`<p class=empty>Brak lekcji w ten dzień.</p>`;
+  document.title=`${state.key} · Plan lekcji ${CFG.nazwa}`;
+}
+
+function fromHash(){const m=location.hash.match(/^#([kns])-(\d+)$/);if(m){const list=TABS.find(x=>x[0]==m[1])[2];if(list[+m[2]]!=null){state.tab=m[1];state.key=list[+m[2]];state.ptab=m[1];state.open=false;if(m[1]=="k")state.yr=YR(state.key);try{localStorage.setItem("plan-"+CFG.id,location.hash)}catch(e){}}}renderPicker();render()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.ptab=b.dataset.t;state.open=true;renderPicker();if(state.ptab=="n"&&matchMedia("(min-width:761px)").matches)$("q").focus()});
+$("vers").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.v!=VER)switchVer(b.dataset.v)});
+$("selbtn").addEventListener("click",()=>{state.open=!state.open;if(state.open)state.ptab=state.tab;renderPicker()});
+const TOP=document.querySelector(".topwrap");
+TOP.addEventListener("click",e=>{if(!e.target.closest("#panel"))return;const y=e.target.closest("[data-y]");if(y){state.yr=y.dataset.y;renderPicker();return}const a=e.target.closest("a");if(a&&a.getAttribute("href")==location.hash){state.open=false;renderPicker()}});
+TOP.addEventListener("input",e=>{if(e.target.id=="q"){$("panel").scrollTop=0;renderTeachers()}});
+TOP.addEventListener("keydown",e=>{if(e.target.id=="q"&&e.key=="Enter"){const a=$("tlist").querySelector("a");if(a)location.hash=a.getAttribute("href")}});
+document.addEventListener("click",e=>{if(state.open&&!e.composedPath().some(n=>n.classList&&n.classList.contains("topwrap"))){state.open=false;renderPicker()}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&state.open){state.open=false;renderPicker()}});
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.day=+b.dataset.d;render()});
+window.addEventListener("hashchange",()=>{fromHash();if(window.scrollY>200)window.scrollTo({top:0})});
+// blokada przybliżania (iOS ignoruje user-scalable)
+["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+let lastTouch=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-lastTouch<300&&!e.target.closest("input"))e.preventDefault();lastTouch=n},{passive:false});
+try{localStorage.setItem("szkola",CFG.id)}catch(e){}
+if(!location.hash){try{const s=localStorage.getItem("plan-"+CFG.id)||(CFG.id=="lo13"?localStorage.getItem("lo13plan"):null);if(s)history.replaceState(null,"",s)}catch(e){}}
+fromHash();
+// godzina brana z zegara telefonu: odświeżanie co 20 s i po powrocie do aplikacji
+// --- formularz „Zgłoś nauczyciela” (bez logowania; zgłoszenia sprawdzane codziennie ok. 14:00)
+{const m=$("zglmodal"),f=$("zglform"),msg=$("zf-msg"),send=$("zf-send");
+ const onGH=location.hostname.endsWith("github.io");
+ const open=code=>{$("zf-codes").innerHTML=TS.map(c=>`<option value="${esc(c)}">${esc(TN[c]||"nazwisko nieznane")}</option>`).join("");
+   f.reset();$("zf-skrot").value=code||"";
+   msg.className="zmsg";msg.innerHTML=onGH?"":`Formularz działa na stronie <a href="${CFG.url}">${CFG.url.replace("https://","")}</a>.`;
+   send.disabled=!onGH;m.hidden=false;state.open=false;renderPicker();($(code?"zf-imie":"zf-skrot")).focus()};
+ const close=()=>{m.hidden=true};
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-zgl]");if(b){e.preventDefault();open(b.dataset.zgl)}});
+ $("zglclose").addEventListener("click",close);
+ m.addEventListener("click",e=>{if(e.target===m)close()});
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!m.hidden)close()});
+ f.addEventListener("submit",async e=>{e.preventDefault();
+   const d=Object.fromEntries(new FormData(f));
+   if(!d.skrot.trim()||!d.imie.trim()||!d.nazwisko.trim()){msg.className="zmsg err";msg.textContent="Uzupełnij skrót, imię i nazwisko.";return}
+   if(!navigator.onLine){msg.className="zmsg err";msg.textContent="Brak internetu – wyślij, gdy będziesz online.";return}
+   send.disabled=true;msg.className="zmsg";msg.textContent="Wysyłanie…";
+   try{const r=await fetch(ZGL_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,szkola:CFG.id})});
+     const j=await r.json().catch(()=>({}));
+     if(r.ok&&j.ok){msg.className="zmsg ok";msg.textContent="Dziękujemy! Zgłoszenie zostanie sprawdzone "+(new Date().getHours()<14?"dziś":"jutro")+" ok. 14:00.";f.reset();setTimeout(()=>{if(!m.hidden)close()},2500)}
+     else{msg.className="zmsg err";msg.textContent=j.error||"Nie udało się wysłać – spróbuj ponownie."}
+   }catch(err){msg.className="zmsg err";msg.textContent="Nie udało się wysłać – sprawdź internet i spróbuj ponownie."}
+   send.disabled=!onGH});
+}
+// --- „Aplikacja”: instrukcja dodania do ekranu telefonu
+{const m=$("appmodal"),ua=navigator.userAgent;
+ const isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ if(standalone)$("appbtn").hidden=true;
+ let deferred=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("instbtn").hidden=false});
+ window.addEventListener("appinstalled",()=>{$("appbtn").hidden=true;m.hidden=true});
+ const showOS=os=>{m.querySelectorAll(".ostabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.os==os));$("os-android").hidden=os!="android";$("os-ios").hidden=os!="ios"};
+ $("appbtn").addEventListener("click",()=>{showOS(isIOS?"ios":"android");$("appurl").textContent=CFG.url.replace("https://","");$("appwarn").hidden=location.hostname.endsWith("github.io");m.hidden=false;$("appclose").focus()});
+ const close=()=>{m.hidden=true;$("appbtn").focus()};
+ $("appclose").addEventListener("click",close);
+ m.addEventListener("click",e=>{if(e.target===m)close();const b=e.target.closest(".ostabs button");if(b)showOS(b.dataset.os)});
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!m.hidden)close()});
+ $("instbtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("instbtn").hidden=true});
+}
+setInterval(()=>{const before=ACT;pickVersions();if(ACT!==before){switchVer("cur")}else render()},20000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;const before=ACT;pickVersions();if(ACT!==before)switchVer("cur");else render()});
+const netNote=()=>{$("net").textContent=navigator.onLine?"":"Tryb offline – plan zapisany na urządzeniu (stan na 28 grudnia 2026)"};
+window.addEventListener("online",netNote);window.addEventListener("offline",netNote);netNote();
+// zapis strony na urządzeniu (działa na GitHub Pages; w podglądzie Claude jest pomijany)
+try{if("serviceWorker" in navigator&&location.protocol=="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com")){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register("../sw.js",{updateViaCache:"none",scope:"../"}).then(r=>r.update()).catch(()=>{})}}catch(e){}
+}
+</script>
+</body>
+</html>

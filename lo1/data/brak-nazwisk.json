@@ -1,0 +1,424 @@
+[
+ {
+  "skrot": "AA",
+  "przedmioty": [
+   "inf"
+  ]
+ },
+ {
+  "skrot": "AAT",
+  "przedmioty": [
+   "mat"
+  ]
+ },
+ {
+  "skrot": "ABK",
+  "przedmioty": [
+   "bio",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AJa",
+  "przedmioty": [
+   "wf"
+  ]
+ },
+ {
+  "skrot": "AKa",
+  "przedmioty": [
+   "che",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AKo",
+  "przedmioty": [
+   "jniem",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "ALJ",
+  "przedmioty": [
+   "mat"
+  ]
+ },
+ {
+  "skrot": "AMa",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "ARK",
+  "przedmioty": [
+   "ety",
+   "kis",
+   "pla"
+  ]
+ },
+ {
+  "skrot": "ASa",
+  "przedmioty": [
+   "bio"
+  ]
+ },
+ {
+  "skrot": "AU",
+  "przedmioty": [
+   "geo"
+  ]
+ },
+ {
+  "skrot": "AZ",
+  "przedmioty": [
+   "che"
+  ]
+ },
+ {
+  "skrot": "BB",
+  "przedmioty": [
+   "mat"
+  ]
+ },
+ {
+  "skrot": "BiA",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "wos",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "BiJ",
+  "przedmioty": [
+   "wf"
+  ]
+ },
+ {
+  "skrot": "DJ",
+  "przedmioty": [
+   "jniem"
+  ]
+ },
+ {
+  "skrot": "DRK",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "EG",
+  "przedmioty": [
+   "bio"
+  ]
+ },
+ {
+  "skrot": "EGB",
+  "przedmioty": [
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "EW",
+  "przedmioty": [
+   "edb",
+   "geo",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "GW",
+  "przedmioty": [
+   "wf",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "HF",
+  "przedmioty": [
+   "jniem",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "HK",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "IN",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "IRo",
+  "przedmioty": [
+   "jniem"
+  ]
+ },
+ {
+  "skrot": "JL",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "JSz",
+  "przedmioty": [
+   "ezdr"
+  ]
+ },
+ {
+  "skrot": "JWa",
+  "przedmioty": [
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KG",
+  "przedmioty": [
+   "wf",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KJ",
+  "przedmioty": [
+   "geo",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KK",
+  "przedmioty": [
+   "ezdr"
+  ]
+ },
+ {
+  "skrot": "KMa",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KMo",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "wos",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KR",
+  "przedmioty": [
+   "bio",
+   "biz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "MD",
+  "przedmioty": [
+   "che",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "ME",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "MKP",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "MKa",
+  "przedmioty": [
+   "wf"
+  ]
+ },
+ {
+  "skrot": "MNo",
+  "przedmioty": [
+   "jniem",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "MS",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "MŁ",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "NM",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "PK",
+  "przedmioty": [
+   "biz"
+  ]
+ },
+ {
+  "skrot": "PKa",
+  "przedmioty": [
+   "fiz"
+  ]
+ },
+ {
+  "skrot": "PM",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "PR",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "wos"
+  ]
+ },
+ {
+  "skrot": "RM",
+  "przedmioty": [
+   "mat"
+  ]
+ },
+ {
+  "skrot": "RzT",
+  "przedmioty": [
+   "edb",
+   "eoby",
+   "his",
+   "wos",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SA",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SD",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SHe",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "wos",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SMP",
+  "przedmioty": [
+   "jpol"
+  ]
+ },
+ {
+  "skrot": "Su",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "TBe",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "TJ",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "TP",
+  "przedmioty": [
+   "wf"
+  ]
+ },
+ {
+  "skrot": "UK",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "UP",
+  "przedmioty": [
+   "wf"
+  ]
+ },
+ {
+  "skrot": "WJ",
+  "przedmioty": [
+   "inf",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "WJo",
+  "przedmioty": [
+   "jpol",
+   "lmed",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "WaA",
+  "przedmioty": [
+   "rel"
+  ]
+ },
+ {
+  "skrot": "ZT",
+  "przedmioty": [
+   "che",
+   "fiz",
+   "inf",
+   "mat"
+  ]
+ }
+]
