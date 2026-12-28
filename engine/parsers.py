@@ -198,11 +198,16 @@ def _expand(table):
 
 def dobryplan(cfg):
     s = session()
-    r = get(s, cfg["zrodlo"])
-    r.raise_for_status()
-    links = re.findall(r'href=["\']([^"\']*/Plany/[^"\']+)["\']', r.text, re.I)
     cache = cfg["_dir"] / "data" / "zrodlo.txt" if cfg.get("_dir") else None
-    if links:
+    if cfg.get("plan"):          # stały adres planu (np. LO XV)
+        links, url = [], cfg["plan"]
+    else:
+        r = get(s, cfg["zrodlo"])
+        r.raise_for_status()
+        links = re.findall(r'href=["\']([^"\']*/Plany/[^"\']+)["\']', r.text, re.I)
+    if cfg.get("plan"):
+        pass
+    elif links:
         url = requests.compat.urljoin(cfg["zrodlo"], links[0])
         if cache:
             cache.write_text(url, encoding="utf-8")

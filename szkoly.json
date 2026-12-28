@@ -76,6 +76,17 @@
   }
  },
  {
+  "id": "lo15",
+  "nazwa": "LO nr XV",
+  "rzym": "XV",
+  "pelna": "XV Liceum Ogólnokształcące im. mjr. Piotra Wysockiego we Wrocławiu",
+  "format": "dobryplan",
+  "zrodlo": "https://loxv.wroclaw.pl/",
+  "plan": "http://www.loxv.wroclaw.pl/site_media/Plan_lekcji/index.html",
+  "strona": "http://www.loxv.wroclaw.pl/site_media/Plan_lekcji/index.html",
+  "sale": "auto"
+ },
+ {
   "id": "alopwr",
   "nazwa": "ALO PWr",
   "rzym": "ALO",
