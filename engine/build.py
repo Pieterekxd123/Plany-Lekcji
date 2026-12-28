@@ -126,6 +126,7 @@ def render_school(cfg, state, tn):
     c = {k: cfg.get(k) for k in ("id", "nazwa", "rzym", "pelna", "strona", "sale")}
     c["grupy"] = cfg.get("grupy", {})
     c["url"] = SITE + cfg["id"] + "/"
+    c["szkoly"] = [{"id": x["id"], "nazwa": x["nazwa"]} for x in schools()]
     out = tpl.replace("__DATA__", jsdump({"cur": state["cur"], "next": state.get("next")}))
     out = out.replace("__TN__", jsdump(tn)).replace("__CFG__", jsdump(c))
     out = out.replace("__NAZWA__", cfg["nazwa"]).replace("__RZYM__", cfg["rzym"])

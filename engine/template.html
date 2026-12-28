@@ -38,9 +38,10 @@ button,input{font:inherit;color:inherit}
 .brandl{display:flex;align-items:center;gap:10px}
 .appbtn{flex:none;min-height:32px;padding:0 10px;border:1.5px solid var(--ink);background:var(--chip);font-weight:700;font-size:13px;cursor:pointer}
 .appbtn[hidden]{display:none}
+a.appbtn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.btns{display:flex;gap:8px;flex:none}
 .brand h1{margin:0;font-size:clamp(17px,2.4vw,22px);font-stretch:112%;font-weight:800;letter-spacing:-.01em}
 .brand p{margin:0;color:var(--mute);font-size:13px}
-.brand .other{color:var(--mute)}
 #net:empty{display:none}#net{color:var(--red);font-weight:700;order:3;flex-basis:100%}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin-top:8px}
 .tabs button{min-height:46px;border:0;background:var(--chip);font-weight:700;font-size:15px;cursor:pointer;padding:0 4px}
@@ -83,7 +84,7 @@ button,input{font:inherit;color:inherit}
 .blok~.blok{margin-top:20px}
 </style>
 <div class="topwrap"><header class="top">
-  <div class="brand"><div class="brandl"><h1>Plan lekcji · __NAZWA__</h1><button class="appbtn" id="appbtn" type="button">Aplikacja</button></div><p id="net"></p><p><span id="valid"></span> · <a href="../?wybor" class="other">inna szkoła</a></p></div>
+  <div class="brand"><div class="brandl"><h1>Plan lekcji · __NAZWA__</h1><div class="btns"><a class="appbtn" href="../?wybor">Inna szkoła</a><button class="appbtn" id="appbtn" type="button">Aplikacja</button></div></div><p id="net"></p><p id="valid"></p></div>
   <div class="vers" id="vers" hidden></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <button class="selbtn" id="selbtn" aria-expanded="false" aria-controls="panel"><span id="sellabel"></span><span class="ar" id="selar">ZMIEŃ ▾</span></button>
@@ -170,6 +171,12 @@ footer a{color:inherit}
 .zmsg{min-height:1.2em;font-size:14px;margin:4px 0 6px}
 .zmsg.ok{color:#1a7f37;font-weight:700}.zmsg.err{color:var(--red);font-weight:700}
 .inst:disabled{opacity:.6}
+.zf select,.zf textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:2px solid var(--line);border-radius:0;padding:10px 12px}
+.zf select{height:48px;padding:0 10px}
+.zf textarea{resize:vertical;min-height:110px}
+.zf select:focus,.zf textarea:focus{border-color:var(--ink);outline:none}
+.fbwrap{max-width:1400px;margin:0 auto;padding:6px max(4vw,14px) 14px}
+.fbbtn{display:block;width:100%;min-height:50px;border:2px solid var(--ink);background:var(--chip);font-weight:800;font-size:15px;cursor:pointer}
 </style>
 <div class="modal" id="appmodal" hidden role="dialog" aria-modal="true" aria-labelledby="apptitle">
  <div class="sheet">
@@ -215,6 +222,23 @@ footer a{color:inherit}
   </form>
  </div>
 </div>
+<div class="modal" id="uwmodal" hidden role="dialog" aria-modal="true" aria-labelledby="uwtitle">
+ <div class="sheet">
+  <button class="x" id="uwclose" type="button" aria-label="Zamknij">×</button>
+  <h2 id="uwtitle">Zgłoś błąd lub propozycję</h2>
+  <p>Coś się nie zgadza w planie, strona źle działa albo masz pomysł? Napisz – zgłoszenie trafi do osoby, która opiekuje się planem wybranej szkoły.</p>
+  <form id="uwform" class="zf" novalidate>
+   <label>Rodzaj<select id="uw-rodzaj" name="rodzaj"><option value="blad-planu">Błąd w planie lekcji</option><option value="blad-strony">Strona źle działa</option><option value="propozycja">Propozycja / pomysł</option><option value="inne">Inne</option></select></label>
+   <label>Szkoła<select id="uw-szkola" name="szkola"></select></label>
+   <label>Opis<textarea id="uw-tresc" name="tresc" required maxlength="1000" rows="5" placeholder="np. 2B, wtorek 3. lekcja – w planie jest fizyka, a od tygodnia jest chemia"></textarea></label>
+   <label class="hp" aria-hidden="true">Strona www<input name="www" tabindex="-1" autocomplete="off"></label>
+   <p class="note">Nie podawaj danych osobowych. Zgłoszenie jest anonimowe.</p>
+   <p class="zmsg" id="uw-msg" role="status"></p>
+   <button class="inst" id="uw-send" type="submit">Wyślij</button>
+  </form>
+ </div>
+</div>
+<div class="fbwrap"><button type="button" class="fbbtn" id="uwbtn">Zgłoś błąd lub propozycję</button></div>
 <footer><a href="../?wybor">Wszystkie szkoły</a> · <a href="../info.html">Informacje prawne i źródła danych</a> · nieoficjalne zestawienie, stan na __STAND__</footer>
 
 <script>
@@ -420,6 +444,28 @@ fromHash();
    try{const r=await fetch(ZGL_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,szkola:CFG.id})});
      const j=await r.json().catch(()=>({}));
      if(r.ok&&j.ok){msg.className="zmsg ok";msg.textContent="Dziękujemy! Zgłoszenie zostanie sprawdzone "+(new Date().getHours()<14?"dziś":"jutro")+" ok. 14:00.";f.reset();setTimeout(()=>{if(!m.hidden)close()},2500)}
+     else{msg.className="zmsg err";msg.textContent=j.error||"Nie udało się wysłać – spróbuj ponownie."}
+   }catch(err){msg.className="zmsg err";msg.textContent="Nie udało się wysłać – sprawdź internet i spróbuj ponownie."}
+   send.disabled=!onGH});
+}
+// --- „Zgłoś błąd lub propozycję” (bez logowania; trafia do panelu opiekuna szkoły)
+{const m=$("uwmodal"),f=$("uwform"),msg=$("uw-msg"),send=$("uw-send");
+ const onGH=location.hostname.endsWith("github.io");
+ $("uw-szkola").innerHTML=(CFG.szkoly||[{id:CFG.id,nazwa:CFG.nazwa}]).map(x=>`<option value="${esc(x.id)}" ${x.id==CFG.id?"selected":""}>${esc(x.nazwa)}</option>`).join("");
+ const open=()=>{f.reset();$("uw-szkola").value=CFG.id;msg.className="zmsg";msg.innerHTML=onGH?"":`Formularz działa na stronie <a href="${CFG.url}">${CFG.url.replace("https://","")}</a>.`;send.disabled=!onGH;m.hidden=false;state.open=false;renderPicker();$("uw-tresc").focus()};
+ const close=()=>{m.hidden=true};
+ $("uwbtn").addEventListener("click",open);
+ $("uwclose").addEventListener("click",close);
+ m.addEventListener("click",e=>{if(e.target===m)close()});
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!m.hidden)close()});
+ f.addEventListener("submit",async e=>{e.preventDefault();
+   const d=Object.fromEntries(new FormData(f));
+   if(d.tresc.trim().length<5){msg.className="zmsg err";msg.textContent="Opisz krótko, o co chodzi.";return}
+   if(!navigator.onLine){msg.className="zmsg err";msg.textContent="Brak internetu – wyślij, gdy będziesz online.";return}
+   send.disabled=true;msg.className="zmsg";msg.textContent="Wysyłanie…";
+   try{const r=await fetch(ZGL_URL.replace(/\/zgloszenie$/,"/uwaga"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d,strona:location.hash})});
+     const j=await r.json().catch(()=>({}));
+     if(r.ok&&j.ok){msg.className="zmsg ok";msg.textContent="Dziękujemy! Zgłoszenie trafiło do opiekuna planu.";f.reset();setTimeout(()=>{if(!m.hidden)close()},2500)}
      else{msg.className="zmsg err";msg.textContent=j.error||"Nie udało się wysłać – spróbuj ponownie."}
    }catch(err){msg.className="zmsg err";msg.textContent="Nie udało się wysłać – sprawdź internet i spróbuj ponownie."}
    send.disabled=!onGH});

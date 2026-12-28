@@ -63,6 +63,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;di
 .checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 12px}
 .checks label{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;color:var(--ink);font-weight:600}
 .checks input{width:22px;height:22px;margin:0}
+.uw{white-space:pre-wrap;font-size:15px;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -82,6 +83,8 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;di
   <nav class="schools" id="schools" hidden></nav>
   <main>
     <p class="msg" id="appmsg"></p>
+    <h2>Błędy i propozycje <small id="ucnt"></small></h2>
+    <div id="uwagi"></div>
     <h2>Do sprawdzenia <small id="cnt"></small></h2>
     <div id="pending"></div>
     <h2>Skróty bez nazwiska <small id="mcnt"></small></h2>
@@ -139,11 +142,19 @@ async function start(){$("login").hidden=true;$("app").hidden=false;
   if(!SCH.length){try{SCH=await getJSON("szkoly.json")}catch(e){msg($("appmsg"),"Nie udało się wczytać listy szkół.","err");return}}
   const al=allowed();if(!al.length){msg($("appmsg"),"To konto nie ma przypisanej żadnej szkoły.","err");return}
   if(!al.some(s=>s.id==cur))cur=al[0].id;
-  $("accbox").hidden=!cred.szkoly.includes("*");renderSchools();load()}
+  $("accbox").hidden=!cred.szkoly.includes("*");renderSchools();load();loadUwagi()}
+// zgłoszenia błędów i propozycje – trzymane tylko na serwerze (nie są publiczne), wczytywane raz przy otwarciu
+let UW=null;
+const RODZ={"blad-planu":"Błąd w planie","blad-strony":"Strona źle działa","propozycja":"Propozycja","inne":"Inne"};
+async function loadUwagi(){try{UW=(await post("/admin/uwagi",{})).uwagi}catch(e){UW=null;$("uwagi").innerHTML=`<p class="msg err">${esc(e.message)}</p>`}renderUwagi();renderBadges()}
+function renderUwagi(){if(!UW)return;const l=UW.filter(u=>u.szkola==cur);$("ucnt").textContent=l.length?l.length+" nowe":"";
+  $("uwagi").innerHTML=l.length?l.map(u=>`<div class=card data-uid="${esc(u.id)}"><div class=sub><b>${esc(RODZ[u.rodzaj]||u.rodzaj)}</b> · ${fmt(u.ts)}${u.strona?" · widok "+esc(u.strona):""}</div><div class=uw>${esc(u.tresc)}</div><button class=del data-udone>Załatwione – usuń</button></div>`).join(""):`<p class=empty>Brak zgłoszeń.</p>`}
+function renderBadges(){allowed().forEach(async s=>{let n=UW?UW.filter(u=>u.szkola==s.id).length:0;
+  try{const p=await getJSON(s.id+"/data/do-sprawdzenia.json");n+=p.filter(x=>!loadLocal().some(d=>d.key==s.id+":"+x.id)).length}catch(e){}
+  const el=$("schools").querySelector(`[data-n="${s.id}"]`);if(el){el.hidden=!n;el.textContent=n}})}
 function renderSchools(){const al=allowed();$("schools").hidden=al.length<2;
   $("schools").innerHTML=al.map(s=>`<button type=button data-s="${esc(s.id)}" aria-pressed="${s.id==cur}">${esc(s.rzym)}<span class=n data-n="${esc(s.id)}" hidden></span></button>`).join("");
-  $("htitle").textContent=sname(cur)+" · zgłoszenia";
-  al.forEach(async s=>{try{const p=await getJSON(s.id+"/data/do-sprawdzenia.json");const open=p.filter(x=>!loadLocal().some(d=>d.key==s.id+":"+x.id)).length;const el=$("schools").querySelector(`[data-n="${s.id}"]`);if(el&&open){el.hidden=false;el.textContent=open}}catch(e){}})}
+  $("htitle").textContent=sname(cur)+" · zgłoszenia";renderBadges();renderUwagi()}
 
 // Decyzje wysłane z TEGO urządzenia, jeszcze niewprowadzone przez automat (wprowadza w nocy).
 // Trzymane lokalnie, żeby panel nie pytał Cloudflare przy każdym otwarciu – oszczędza limit.
@@ -201,7 +212,9 @@ $("hist").addEventListener("click",e=>{const b=e.target.closest("button[data-del
   if(b.dataset.sure){decide(b,{id:"",decyzja:"usun",skrot:r.dataset.skrot,osoba:r.dataset.osoba})}else{b.dataset.sure=1;b.textContent="Na pewno usunąć?"}});
 function logout(){cred=null;try{localStorage.removeItem("plany-admin")}catch(e){}$("app").hidden=true;$("login").hidden=false;$("pass").value=""}
 $("logout").addEventListener("click",logout);
-$("refresh").addEventListener("click",load);
+$("refresh").addEventListener("click",()=>{load();loadUwagi()});
+$("uwagi").addEventListener("click",async e=>{const b=e.target.closest("[data-udone]");if(!b)return;const c=b.closest(".card");b.disabled=true;
+  try{await post("/admin/uwaga-usun",{id:c.dataset.uid});UW=UW.filter(u=>u.id!=c.dataset.uid);renderUwagi();renderBadges()}catch(err){b.disabled=false;msg($("appmsg"),err.message,"err")}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cred)load()});
 $("schools").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;cur=b.dataset.s;try{localStorage.setItem("plany-admin-szkola",cur)}catch(e){}renderSchools();load()});
 $("loginf").addEventListener("submit",async e=>{e.preventDefault();msg($("loginmsg"),"Sprawdzanie…");try{await login($("user").value,$("pass").value)}catch(err){msg($("loginmsg"),err.message,"err")}});

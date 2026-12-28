@@ -2,12 +2,15 @@
 // Jeden Worker dla wszystkich szkół (repo Plany-Lekcji) i dla starej strony LO XIII (repo plan_lo_13).
 // Publiczne:
 //   POST /zgloszenie {szkola, skrot, imie, nazwisko, przedmioty}  – limit 10/dzień z jednego adresu
+//   POST /uwaga {szkola, rodzaj, tresc, strona}  – zgłoszenie błędu / propozycja (ten sam limit)
 //   GET  /zgloszenia?od=<ms>[&szkola=<id>|*]  – zgłoszenia nowsze niż „od” (bez „szkola” – tylko LO XIII, dla starej strony)
 //   GET  /decyzje?od=<ms>[&szkola=<id>|*]     – decyzje z panelu nowsze niż „od”
 // Panel (konto + hasło):
 //   POST /admin/login    {login, haslo}                 → {szkoly}
 //   POST /admin/decyzja  {login, haslo, szkola, id, decyzja: zatwierdz|odrzuc|usun, skrot, osoba}
 //   POST /admin/haslo    {login, haslo, nowe}
+//   POST /admin/uwagi    {login, haslo}                 → zgłoszenia błędów/propozycji ze szkół konta
+//   POST /admin/uwaga-usun {login, haslo, id}          – „załatwione”: usuwa zgłoszenie
 //   POST /admin/konta    {login, haslo, akcja: lista|zapisz|usun, konto, nowe, szkoly}  – tylko konto z dostępem do wszystkich szkół („*”)
 // Bez „login” – konto „piotr” (zgodność ze starym panelem LO XIII).
 // Nie zapisujemy adresów IP – tylko ich skrót (hash) z datą, na potrzeby limitów.
@@ -114,6 +117,19 @@ export default {
         return json({ ok: true }, 200, h);
       }
 
+      if (path === "/uwaga") {
+        if (b.www) return json({ ok: true }, 200, h);
+        const RODZ = ["blad-planu", "blad-strony", "propozycja", "inne"];
+        const rec = { szkola: school(b.szkola), rodzaj: RODZ.includes(b.rodzaj) ? b.rodzaj : "inne",
+          tresc: String(b.tresc ?? "").replace(/[\u0000-\u0009\u000b-\u001f\u007f<>\x60]/g, "").trim().slice(0, 1000), strona: clean(b.strona, 30) };
+        if (rec.tresc.length < 5) return json({ ok: false, error: "Opisz krótko, o co chodzi." }, 400, h);
+        if (!(await bump(env, await ipKey(req, "rl", new Date().toISOString().slice(0, 10)), 10, 2 * DAY)))
+          return json({ ok: false, error: "Za dużo zgłoszeń z tego urządzenia – spróbuj jutro." }, 429, h);
+        const ts = Date.now(), id = ts + "-" + crypto.randomUUID().slice(0, 8);
+        await env.ZGL.put("u:" + id, JSON.stringify({ id, ts, ...rec }), { expirationTtl: 90 * DAY });
+        return json({ ok: true }, 200, h);
+      }
+
       if (path.startsWith("/admin/")) {
         const a = await auth(env, req, b);
         if (a.err === "limit") return json({ ok: false, error: "Za dużo błędnych prób – spróbuj za godzinę." }, 429, h);
@@ -140,6 +156,19 @@ export default {
           if (!rec.skrot) return json({ ok: false, error: "Brak skrótu." }, 400, h);
           const ts = Date.now(), id = ts + "-" + crypto.randomUUID().slice(0, 8);
           await env.ZGL.put("d:" + id, JSON.stringify({ id, ts, ...rec }), { expirationTtl: 90 * DAY });
+          return json({ ok: true }, 200, h);
+        }
+
+        if (path === "/admin/uwagi") {
+          const all = await listSince(env, "u:", 0, "*");
+          return json({ ok: true, uwagi: all.filter(u => can(acc, u.szkola)).reverse() }, 200, h);
+        }
+        if (path === "/admin/uwaga-usun") {
+          const id = clean(b.id, 40);
+          const v = await env.ZGL.get("u:" + id);
+          if (!v) return json({ ok: true }, 200, h);
+          if (!can(acc, school(JSON.parse(v).szkola))) return json({ ok: false, error: "To konto nie ma dostępu do tej szkoły." }, 403, h);
+          await env.ZGL.delete("u:" + id);
           return json({ ok: true }, 200, h);
         }
 
