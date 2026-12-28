@@ -1,0 +1,498 @@
+[
+ {
+  "skrot": "AB",
+  "przedmioty": [
+   "jnie",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AC",
+  "przedmioty": [
+   "Fiz.v",
+   "fiz",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AI",
+  "przedmioty": [
+   "Mat.dyr",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AT",
+  "przedmioty": [
+   "J.n.v",
+   "jnie",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AĄ",
+  "przedmioty": [
+   "Mat.dyr",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "AĘ",
+  "przedmioty": [
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "BF",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "BM",
+  "przedmioty": [
+   "Dyr.vac",
+   "jpol"
+  ]
+ },
+ {
+  "skrot": "BO",
+  "przedmioty": [
+   "Pol.dyr",
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "BR",
+  "przedmioty": [
+   "WF.vac",
+   "edbez",
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "BS",
+  "przedmioty": [
+   "J.n.v",
+   "jnie",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "BŚ",
+  "przedmioty": [
+   "jpol"
+  ]
+ },
+ {
+  "skrot": "CA",
+  "przedmioty": [
+   "jang",
+   "jnie",
+   "rdyr"
+  ]
+ },
+ {
+  "skrot": "CB",
+  "przedmioty": [
+   "wfiz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "CC",
+  "przedmioty": [
+   "wfiz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "CK",
+  "przedmioty": [
+   "bizar",
+   "rel"
+  ]
+ },
+ {
+  "skrot": "CM",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "CP",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "CT",
+  "przedmioty": [
+   "Fiz.v",
+   "bizar",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "CW",
+  "przedmioty": [
+   "ChemV",
+   "Dyr.vac",
+   "che"
+  ]
+ },
+ {
+  "skrot": "Co",
+  "przedmioty": [
+   "eoby",
+   "ezdr",
+   "his",
+   "wospo"
+  ]
+ },
+ {
+  "skrot": "DH",
+  "przedmioty": [
+   "bizar"
+  ]
+ },
+ {
+  "skrot": "DK",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "EC",
+  "przedmioty": [
+   "che",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "EŚ",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "GG",
+  "przedmioty": [
+   "jnie"
+  ]
+ },
+ {
+  "skrot": "IM",
+  "przedmioty": [
+   "inf",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "IV",
+  "przedmioty": [
+   "J.ang.v",
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "JB",
+  "przedmioty": [
+   "inf"
+  ]
+ },
+ {
+  "skrot": "JE",
+  "przedmioty": [
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "JG",
+  "przedmioty": [
+   "wfiz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "JH",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "JP",
+  "przedmioty": [
+   "J.n.v",
+   "jnie",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "JS",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "JŚ",
+  "przedmioty": [
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KG",
+  "przedmioty": [
+   "Pol.dyr",
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KR",
+  "przedmioty": [
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "KY",
+  "przedmioty": [
+   "Mat.dyr",
+   "mat",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "LO",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "LP",
+  "przedmioty": [
+   "geo"
+  ]
+ },
+ {
+  "skrot": "MK",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "MZ",
+  "przedmioty": [
+   "eoby",
+   "his"
+  ]
+ },
+ {
+  "skrot": "NH",
+  "przedmioty": [
+   "inf",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "NZ",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "OD",
+  "przedmioty": [
+   "geo"
+  ]
+ },
+ {
+  "skrot": "OH",
+  "przedmioty": [
+   "B.v",
+   "bio"
+  ]
+ },
+ {
+  "skrot": "OM",
+  "przedmioty": [
+   "jukr",
+   "język ukraiński i kultura kraju po SP",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "PM",
+  "przedmioty": [
+   "che",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "PR",
+  "przedmioty": [
+   "fiz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "PU",
+  "przedmioty": [
+   "che",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "RA",
+  "przedmioty": [
+   "edbez",
+   "wfiz",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "RI",
+  "przedmioty": [
+   "bio",
+   "rdyr",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "RZ",
+  "przedmioty": [
+   "wfiz"
+  ]
+ },
+ {
+  "skrot": "SM",
+  "przedmioty": [
+   "B.v",
+   "bio"
+  ]
+ },
+ {
+  "skrot": "SS",
+  "przedmioty": [
+   "eoby",
+   "his",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SW",
+  "przedmioty": [
+   "jpdobc",
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "SZ",
+  "przedmioty": [
+   "jpdobc",
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "TA",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "TM",
+  "przedmioty": [
+   "fil"
+  ]
+ },
+ {
+  "skrot": "UK",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "VK",
+  "przedmioty": [
+   "Geo.vak",
+   "eoby",
+   "geo",
+   "his",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "W-ez",
+  "przedmioty": [
+   "ezdr"
+  ]
+ },
+ {
+  "skrot": "WJ",
+  "przedmioty": [
+   "jpol"
+  ]
+ },
+ {
+  "skrot": "WK",
+  "przedmioty": [
+   "J.p.ob. vac",
+   "jpdobc",
+   "jpol",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "WR",
+  "przedmioty": [
+   "jang"
+  ]
+ },
+ {
+  "skrot": "YA",
+  "przedmioty": [
+   "J.ang.v",
+   "jang"
+  ]
+ },
+ {
+  "skrot": "YT",
+  "przedmioty": [
+   "jang",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "ZA",
+  "przedmioty": [
+   "jnie",
+   "zzwyc"
+  ]
+ },
+ {
+  "skrot": "ŻK",
+  "przedmioty": [
+   "B.v",
+   "bio",
+   "zzwyc"
+  ]
+ }
+]
