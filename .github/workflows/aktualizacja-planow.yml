@@ -46,11 +46,16 @@ jobs:
       - name: Pobierz plany ze stron szkół i zbuduj strony
         id: build
         continue-on-error: true   # gdy strona którejś szkoły nie działa, i tak publikujemy
+        env:
+          # wejście z ręcznego uruchomienia przez zmienną środowiskową (nie wklejane do treści polecenia)
+          SZKOLY_INPUT: ${{ github.event.inputs.szkoly }}
         run: |
+          # dopuszczamy tylko litery, cyfry i spacje (id szkół, np. „lo3 lo8 alopwr”) – blokada wstrzyknięcia poleceń
+          SZKOLY=$(printf '%s' "$SZKOLY_INPUT" | tr -cd 'a-z0-9 ')
           if [ "${{ github.event_name }}" = "push" ] && ! git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qE '^(engine/parsers.py|szkoly.json|odswiez.txt)$'; then
             python engine/build.py --bez-pobierania   # zmiana nazwisk / wyglądu – bez pobierania ze szkół
           else
-            python engine/build.py ${{ github.event.inputs.szkoly }}
+            python engine/build.py $SZKOLY
           fi
 
       - name: Zapisz zmiany i opublikuj

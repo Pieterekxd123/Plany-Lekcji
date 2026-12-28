@@ -131,12 +131,15 @@ let cred=null;try{cred=JSON.parse(localStorage.getItem("plany-admin")||"null")}c
 let SCH=[],cur="";try{cur=localStorage.getItem("plany-admin-szkola")||""}catch(e){}
 const allowed=()=>cred?SCH.filter(s=>cred.szkoly.includes("*")||cred.szkoly.includes(s.id)):[];
 const sname=id=>(SCH.find(s=>s.id==id)||{nazwa:id}).nazwa;
-const post=async(path,body)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({login:cred&&cred.login,haslo:cred&&cred.haslo,...body})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"Błąd połączenia.");return j};
+const post=async(path,body)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:cred&&cred.token,...body})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"Błąd połączenia.");return j};
 const getJSON=async u=>{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()};
 const msg=(el,t,cls)=>{el.className="msg"+(cls?" "+cls:"");el.textContent=t||""};
 
-async function login(u,p){cred={login:u.trim().toLowerCase(),haslo:p,szkoly:[]};
-  try{const j=await post("/admin/login",{});cred.szkoly=j.szkoly;cred.login=j.login}catch(e){cred=null;throw e}
+async function login(u,p){
+  const r=await fetch(API+"/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({login:u.trim().toLowerCase(),haslo:p})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||"Błąd połączenia.");
+  cred={login:j.login,token:j.token,szkoly:j.szkoly};   // zapisujemy TOKEN, nigdy hasła
   try{localStorage.setItem("plany-admin",JSON.stringify(cred))}catch(e){}start()}
 async function start(){$("login").hidden=true;$("app").hidden=false;
   if(!SCH.length){try{SCH=await getJSON("szkoly.json")}catch(e){msg($("appmsg"),"Nie udało się wczytać listy szkół.","err");return}}
@@ -221,7 +224,7 @@ $("loginf").addEventListener("submit",async e=>{e.preventDefault();msg($("loginm
 $("passf").addEventListener("submit",async e=>{e.preventDefault();const a=$("new1").value,b=$("new2").value;
   if(a.length<8)return msg($("passmsg"),"Hasło musi mieć co najmniej 8 znaków.","err");
   if(a!==b)return msg($("passmsg"),"Hasła się różnią.","err");
-  try{await post("/admin/haslo",{nowe:a});cred.haslo=a;try{localStorage.setItem("plany-admin",JSON.stringify(cred))}catch(e){}$("passf").reset();msg($("passmsg"),"Hasło zmienione.","okm")}catch(err){msg($("passmsg"),err.message,"err")}});
+  try{const j=await post("/admin/haslo",{nowe:a});if(j.token)cred.token=j.token;try{localStorage.setItem("plany-admin",JSON.stringify(cred))}catch(e){}$("passf").reset();msg($("passmsg"),"Hasło zmienione na tym i wylogowane na pozostałych urządzeniach.","okm")}catch(err){msg($("passmsg"),err.message,"err")}});
 ["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 try{if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 // --- konta (tylko konto z dostępem do wszystkich szkół)
@@ -236,7 +239,10 @@ $("acclist").addEventListener("click",async e=>{const ed=e.target.closest("[data
     try{const j=await post("/admin/konta",{akcja:"usun",konto:rm.dataset.rm});renderAcc(j.konta);msg($("accmsg"),"Usunięto konto.","okm")}catch(err){msg($("accmsg"),err.message,"err")}}});
 $("accf").addEventListener("submit",async e=>{e.preventDefault();const szkoly=[...$("acc-sch").querySelectorAll("input:checked")].map(i=>i.value);
   try{const j=await post("/admin/konta",{akcja:"zapisz",konto:$("acc-login").value,nowe:$("acc-pass").value,szkoly});renderAcc(j.konta);$("accf").reset();renderChecks([]);msg($("accmsg"),"Zapisano konto. Przekaż login i hasło tej osobie – panel jest pod tym samym adresem.","okm")}catch(err){msg($("accmsg"),err.message,"err")}});
-if(cred&&cred.login){start()}else $("user").focus();   // bez łączenia z Cloudflare przy otwieraniu
+(async()=>{   // na starcie: jeśli jest zapisany token, zweryfikuj go (odśwież listę szkół); inaczej pokaż logowanie
+  if(cred&&cred.token){try{const j=await post("/admin/login",{});cred.szkoly=j.szkoly;cred.login=j.login;if(j.token)cred.token=j.token;try{localStorage.setItem("plany-admin",JSON.stringify(cred))}catch(e){}start()}catch(e){logout()}}
+  else $("user").focus();
+})();
 }
 </script>
 </body>

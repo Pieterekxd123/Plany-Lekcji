@@ -3,8 +3,7 @@
 
 Zgłoszenia przyjmuje wspólny Cloudflare Worker (API). Każde zgłoszenie ma pole „szkola”. Skrypt ocenia je:
   • odrzucone  – żart / wulgaryzm / skrót, którego nie ma w planie tej szkoły / nic się nie zgadza,
-  • dodane     – nieznany dotąd skrót, litery skrótu pasują do imienia i nazwiska, przedmioty pasują do planu,
-  • do sprawdzenia – wszystko pomiędzy → <szkoła>/data/do-sprawdzenia.json, skąd pokazuje je panel admin.html.
+  • do sprawdzenia – wszystko inne (w tym mocni kandydaci) → <szkoła>/data/do-sprawdzenia.json; zatwierdza człowiek w panelu admin.html.
 Decyzje z panelu zapisuje Worker; ten skrypt (w nocy z --decyzje) wprowadza je do <szkoła>/nauczyciele.txt.
 Analiza nowych zgłoszeń: codziennie ok. 14:00 (--zgloszenia). Bez opcji – oba kroki.
 """
@@ -109,8 +108,10 @@ def analyse(z, codes, tn):
         return "bez_zmian", code, full, why + ["to nazwisko już jest na stronie"]
     if known:
         return "sprawdz", code, full, why + [f"zmiana istniejącego nazwiska: {known} → {full}"]
+    # Bez auto-publikacji: nawet mocny kandydat (litery i przedmioty pasują) trafia do ręcznego
+    # zatwierdzenia w panelu – zapobiega podstawieniu wiarygodnie wyglądającego fałszywego nazwiska.
     if letters and subj_ok and not others:
-        return "dodaj", code, full, why
+        return "sprawdz", code, full, why + ["mocny kandydat – do zatwierdzenia jednym kliknięciem"]
     return "sprawdz", code, full, why
 
 

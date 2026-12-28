@@ -6,7 +6,9 @@
 //   GET  /zgloszenia?od=<ms>[&szkola=<id>|*]  – zgłoszenia nowsze niż „od” (bez „szkola” – tylko LO XIII, dla starej strony)
 //   GET  /decyzje?od=<ms>[&szkola=<id>|*]     – decyzje z panelu nowsze niż „od”
 // Panel (konto + hasło):
-//   POST /admin/login    {login, haslo}                 → {szkoly}
+//   POST /admin/login    {login, haslo}  → {login, szkoly, token}   albo  {token} → odświeżenie sesji
+//   Moderacja (decyzja/uwagi/uwaga-usun) autoryzowana TOKENEM sesji; hasło wysyłane tylko przy logowaniu.
+//   Zmiana hasła unieważnia wszystkie sesje danego konta (wylogowanie na wszystkich urządzeniach).
 //   POST /admin/decyzja  {login, haslo, szkola, id, decyzja: zatwierdz|odrzuc|usun, skrot, osoba}
 //   POST /admin/haslo    {login, haslo, nowe}
 //   POST /admin/uwagi    {login, haslo}                 → zgłoszenia błędów/propozycji ze szkół konta
@@ -18,6 +20,7 @@ const ORIGINS = ["https://pieterekxd123.github.io"];
 const DAY = 86400;
 const MASTER = "piotr";
 const ID_RE = /^[a-z0-9]{2,12}$/;
+const SESS_TTL = 30 * DAY;   // ważność tokenu sesji panelu
 
 function cors(origin) {
   return {
@@ -76,19 +79,41 @@ async function accounts(env) {
   return k;
 }
 
+async function newSession(env, login, all) {
+  const raw = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, "0")).join("");
+  // w KV trzymamy tylko hash tokenu (jak hasła) + „ph” = kawałek hashu hasła; zmiana hasła → ph się nie zgadza → sesja nieważna
+  await env.ZGL.put("sess:" + await sha(raw), JSON.stringify({ login, ph: all[login].h.slice(0, 16), exp: Date.now() + SESS_TTL * 1000 }), { expirationTtl: SESS_TTL });
+  return raw;
+}
+async function sessionLogin(env, token, all) {
+  if (!token) return null;
+  const v = await env.ZGL.get("sess:" + await sha(String(token)));
+  if (!v) return null;
+  const s = JSON.parse(v);
+  if ((s.exp && s.exp < Date.now()) || !all[s.login] || s.ph !== all[s.login].h.slice(0, 16)) return null;
+  return s.login;
+}
+
 async function auth(env, req, b) {
+  const all = await accounts(env);
+  // ścieżka tokenu: moderacja bez hasła (nieważny/wygasły token NIE liczy się do limitu nieudanych logowań)
+  if (b.token && !b.haslo) {
+    const login = await sessionLogin(env, b.token, all);
+    if (login) return { login, acc: all[login], all, viaToken: true };
+    return { err: "sesja" };
+  }
+  // ścieżka hasła
   const hour = new Date().toISOString().slice(0, 13);
   const fk = await ipKey(req, "fail", hour);
   if ((+(await env.ZGL.get(fk)) || 0) >= 10) return { err: "limit" };
   const login = clean(b.login || MASTER, 30).toLowerCase();
-  const all = await accounts(env);
   const acc = all[login];
   const ok = acc && b.haslo && (await passHash(String(b.haslo))) === acc.h;
   if (!ok) {
     await env.ZGL.put(fk, String((+(await env.ZGL.get(fk)) || 0) + 1), { expirationTtl: 7200 });
     return { err: "zle" };
   }
-  return { login, acc, all };
+  return { login, acc, all, viaToken: false };
 }
 const can = (acc, s) => acc.szkoly.includes("*") || acc.szkoly.includes(s);
 
@@ -133,10 +158,14 @@ export default {
       if (path.startsWith("/admin/")) {
         const a = await auth(env, req, b);
         if (a.err === "limit") return json({ ok: false, error: "Za dużo błędnych prób – spróbuj za godzinę." }, 429, h);
+        if (a.err === "sesja") return json({ ok: false, error: "Sesja wygasła – zaloguj się ponownie." }, 401, h);
         if (a.err) return json({ ok: false, error: "Błędny login lub hasło." }, 401, h);
         const { login, acc, all } = a;
 
-        if (path === "/admin/login") return json({ ok: true, login, szkoly: acc.szkoly }, 200, h);
+        if (path === "/admin/login") {
+          const token = a.viaToken ? b.token : await newSession(env, login, all);   // token: odśwież; hasło: nowa sesja
+          return json({ ok: true, login, szkoly: acc.szkoly, token }, 200, h);
+        }
 
         if (path === "/admin/haslo") {
           const nowe = String(b.nowe || "");
@@ -144,7 +173,8 @@ export default {
           all[login].h = await passHash(nowe);
           await env.ZGL.put("konta", JSON.stringify(all));
           if (login === MASTER) await env.ZGL.put("admin:hash", all[login].h);
-          return json({ ok: true }, 200, h);
+          const token = await newSession(env, login, all);   // stare sesje tego konta przestają działać
+          return json({ ok: true, token }, 200, h);
         }
 
         if (path === "/admin/decyzja") {
@@ -203,7 +233,7 @@ export default {
     if (req.method === "GET" && path === "/zgloszenia")
       return json({ ok: true, zgloszenia: await listSince(env, "z:", +(url.searchParams.get("od") || 0), filt) }, 200, h);
     if (req.method === "GET" && path === "/decyzje")
-      return json({ ok: true, decyzje: await listSince(env, "d:", +(url.searchParams.get("od") || 0), filt) }, 200, h);
+      return json({ ok: true, decyzje: (await listSince(env, "d:", +(url.searchParams.get("od") || 0), filt)).map(({ kto, ...r }) => r) }, 200, h);
     return json({ ok: false, error: "Nie znaleziono." }, 404, h);
   },
 };
