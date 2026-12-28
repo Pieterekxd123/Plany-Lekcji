@@ -29,7 +29,7 @@ jobs:
           for i,u in enumerate(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',r.text if r else ""))):
               save(f"lo1-{i}.pdf",up.urljoin("https://lo1.wroc.pl/",u))
           r=save("lo2.html","https://lo2.wroc.pl/p,31,plan-lekcji-20262027")
-          arts=re.findall(r'href="(https?://lo2\.wroc\.pl/art,[^"]+)"',r.text if r else "")
+          arts=[up.urljoin("https://lo2.wroc.pl/",a) for a in re.findall(r'href="((?:https?://lo2\.wroc\.pl/)?art,[^"]+)"',r.text if r else "")]
           for i,a in enumerate(list(dict.fromkeys(arts))[:2]):
               ra=save(f"lo2-art{i}.html",a)
               for j,u in enumerate(dict.fromkeys(re.findall(r'href="([^"]*getfile[^"]*)"',ra.text if ra else ""))):
