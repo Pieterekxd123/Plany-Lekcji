@@ -250,6 +250,11 @@ const groupRooms=R=>{
   const fl=k=>+k==0?"Parter i piwnica":k+". piętro";
   const out=o=>Object.keys(o).sort((a,b)=>a-b).map(k=>[fl(k),o[k].sort(coll.compare)]);
   const g=[["Nowy blok",out(nb)],["Stary blok",out(sb)]];if(other.length)g.push(["Inne",[["",other]]]);return g}
+ const grp=(re,key,label)=>{const g={},other=[];R.forEach(r=>{if(re.test(r))(g[key(r)]=g[key(r)]||[]).push(r);else other.push(r)});
+   const out=Object.keys(g).sort(coll.compare).map(k=>[label(k),g[k]]);if(other.length)out.push(["Inne",other]);return[["Sale",out]]};
+ const share=re=>R.filter(r=>re.test(r)).length>R.length/2;
+ if(share(/^[A-Z]\d/))return grp(/^[A-Z]\d/,r=>r[0],k=>"Blok "+k);          // A101, B8 – bloki budynku
+ if(share(/^\d\.\d/))return grp(/^\d\.\d/,r=>r[0],k=>+k==0?"Parter":k+". piętro"); // 2.05 – piętro przed kropką
  const three=R.filter(r=>/^\d{3}$/.test(r)).length>R.length/2;
  if(!three)return[["Sale",[["",R.filter(r=>/^\d/.test(r))],["Inne",R.filter(r=>!/^\d/.test(r))]].filter(x=>x[1].length)]];
  const fl={},other=[];R.forEach(r=>{if(/^\d{3}$/.test(r))(fl[r[0]]=fl[r[0]]||[]).push(r);else other.push(r)});
