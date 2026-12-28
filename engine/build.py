@@ -169,7 +169,7 @@ def process(cfg, today, fetch=True):
     code, plans = 0, None
     if fetch:
         try:
-            plans = parsers.PARSERS[cfg["format"]](cfg)
+            plans = parsers.parser(cfg["format"])(cfg)
             p = plans[-1]
             print(f"[{cfg['id']}] pobrano: {len(p['cl'])} klas, {len(p['raw'].split(';'))} lekcji, "
                   f"{len(p['hrs'])} godzin, wersji: {len(plans)}")

@@ -1,11 +1,89 @@
 [
- {"id": "lo3",  "nazwa": "LO nr III",  "rzym": "III",  "pelna": "III Liceum Ogólnokształcące im. Adama Mickiewicza we Wrocławiu",
-  "format": "zorza", "zrodlo": "https://zorza.lo3.wroc.pl", "strona": "https://zorza.lo3.wroc.pl/timetable/", "sale": "auto"},
- {"id": "lo7",  "nazwa": "LO nr VII",  "rzym": "VII",  "pelna": "VII Liceum Ogólnokształcące im. K. K. Baczyńskiego we Wrocławiu",
-  "format": "dobryplan", "zrodlo": "https://www.lo7.wroc.pl/", "strona": "https://www.lo7.wroc.pl/", "sale": "auto"},
- {"id": "lo8",  "nazwa": "LO nr VIII", "rzym": "VIII", "pelna": "VIII Liceum Ogólnokształcące im. Bolesława Krzywoustego we Wrocławiu",
-  "format": "edupage", "zrodlo": "https://lo8wroclaw.edupage.org", "strona": "https://lo8wroclaw.edupage.org/timetable/", "sale": "auto"},
- {"id": "lo13", "nazwa": "LO nr XIII", "rzym": "XIII", "pelna": "XIII Liceum Ogólnokształcące im. Aleksandra Fredry we Wrocławiu",
-  "format": "optivum", "zrodlo": "https://www.lo13.wroc.pl/plan_nowa/plany/o{}.html", "strona": "https://www.lo13.wroc.pl/p/Plan%20lekcji",
-  "sale": "lo13", "grupy": {"religia": "BM"}}
+ {
+  "id": "lo1",
+  "nazwa": "LO nr I",
+  "rzym": "I",
+  "pelna": "I Liceum Ogólnokształcące im. Danuty Siedzikówny „Inki” we Wrocławiu",
+  "format": "dobryplan_pdf",
+  "zrodlo": "https://lo1.wroc.pl/plan-lekcji,150,pl",
+  "strona": "https://lo1.wroc.pl/plan-lekcji,150,pl",
+  "sale": "auto",
+  "wzor": "oddzia"
+ },
+ {
+  "id": "lo2",
+  "nazwa": "LO nr II",
+  "rzym": "II",
+  "pelna": "II Liceum Ogólnokształcące im. Piastów Śląskich we Wrocławiu",
+  "format": "asc_plain_pdf",
+  "zrodlo": "https://lo2.wroc.pl/p,31,plan-lekcji-20262027",
+  "strona": "https://lo2.wroc.pl/p,31,plan-lekcji-20262027",
+  "sale": "auto"
+ },
+ {
+  "id": "lo3",
+  "nazwa": "LO nr III",
+  "rzym": "III",
+  "pelna": "III Liceum Ogólnokształcące im. Adama Mickiewicza we Wrocławiu",
+  "format": "zorza",
+  "zrodlo": "https://zorza.lo3.wroc.pl",
+  "strona": "https://zorza.lo3.wroc.pl/timetable/",
+  "sale": "auto"
+ },
+ {
+  "id": "lo7",
+  "nazwa": "LO nr VII",
+  "rzym": "VII",
+  "pelna": "VII Liceum Ogólnokształcące im. K. K. Baczyńskiego we Wrocławiu",
+  "format": "dobryplan",
+  "zrodlo": "https://www.lo7.wroc.pl/",
+  "strona": "https://www.lo7.wroc.pl/",
+  "sale": "auto"
+ },
+ {
+  "id": "lo8",
+  "nazwa": "LO nr VIII",
+  "rzym": "VIII",
+  "pelna": "VIII Liceum Ogólnokształcące im. Bolesława Krzywoustego we Wrocławiu",
+  "format": "edupage",
+  "zrodlo": "https://lo8wroclaw.edupage.org",
+  "strona": "https://lo8wroclaw.edupage.org/timetable/",
+  "sale": "auto"
+ },
+ {
+  "id": "lo10",
+  "nazwa": "LO nr X",
+  "rzym": "X",
+  "pelna": "X Liceum Ogólnokształcące im. Stefanii Sempołowskiej we Wrocławiu",
+  "format": "asc_pdf",
+  "zrodlo": "https://www.lo10.wroc.pl/plan-lekcji/",
+  "strona": "https://www.lo10.wroc.pl/plan-lekcji/",
+  "sale": "auto",
+  "wzor": "plan_klas",
+  "wzor_n": "plan_nauczycieli"
+ },
+ {
+  "id": "lo13",
+  "nazwa": "LO nr XIII",
+  "rzym": "XIII",
+  "pelna": "XIII Liceum Ogólnokształcące im. Aleksandra Fredry we Wrocławiu",
+  "format": "optivum",
+  "zrodlo": "https://www.lo13.wroc.pl/plan_nowa/plany/o{}.html",
+  "strona": "https://www.lo13.wroc.pl/p/Plan%20lekcji",
+  "sale": "lo13",
+  "grupy": {
+   "religia": "BM"
+  }
+ },
+ {
+  "id": "alopwr",
+  "nazwa": "ALO PWr",
+  "rzym": "ALO",
+  "pelna": "Akademickie Liceum Ogólnokształcące Politechniki Wrocławskiej",
+  "format": "asc_rows_pdf",
+  "zrodlo": "https://liceum.pwr.edu.pl/strefa-ucznia/plan-lekcji/",
+  "strona": "https://liceum.pwr.edu.pl/strefa-ucznia/plan-lekcji/",
+  "sale": "auto",
+  "wzor": "klas"
+ }
 ]

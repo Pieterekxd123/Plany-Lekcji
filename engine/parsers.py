@@ -334,3 +334,10 @@ def _edu_plan(s, base, tt):
 
 
 PARSERS = {"optivum": optivum, "zorza": zorza, "dobryplan": dobryplan, "edupage": edupage}
+
+
+def parser(fmt):
+    if fmt not in PARSERS:
+        import pdfplany  # odczyt PDF (wymaga pdfplumber) – ładowany tylko, gdy potrzebny
+        PARSERS.update(pdfplany.PDF_PARSERS)
+    return PARSERS[fmt]
