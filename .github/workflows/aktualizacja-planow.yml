@@ -1,9 +1,9 @@
 name: Aktualizacja planów lekcji
 
 on:
-  # co tydzień w nocy z niedzieli na poniedziałek: 1:17 UTC = 2:17 zimą / 3:17 latem – gotowe przed 5:00
+  # codziennie w nocy: 1:17 UTC = 2:17 zimą / 3:17 latem – zmiany planu są na stronach przed 5:00
   schedule:
-    - cron: "17 1 * * 1"
+    - cron: "17 1 * * *"
   # ręcznie: Actions → Aktualizacja planów lekcji → Run workflow (można podać szkoły, np. „lo3 lo7”)
   workflow_dispatch:
     inputs:
@@ -59,9 +59,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # data sprawdzenia – utrzymuje repozytorium „aktywne”, żeby GitHub nie wyłączył harmonogramu po 60 dniach
           TZ=Europe/Warsaw date '+%Y-%m-%d %H:%M' > ostatnie-sprawdzenie.txt
-          git add -A -- index.html ostatnie-sprawdzenie.txt '*/index.html' '*/manifest.webmanifest' '*/data/*.json'
-          if git diff --cached --quiet -- index.html '*/index.html' '*/data/plan.json'; then MSG="Sprawdzono plany – bez zmian"
+          git add -A -- index.html '*/index.html' '*/manifest.webmanifest' '*/data/*.json' '*/data/zrodlo.txt'
+          if git diff --cached --quiet; then
+            # bez zmian: zapis kontrolny tylko w poniedziałki (GitHub wyłącza harmonogram po 60 dniach bez zmian w repo)
+            if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date +%u)" != "1" ]; then echo "Bez zmian."; exit 0; fi
+            MSG="Sprawdzono plany – bez zmian"
           else MSG="Automatyczna aktualizacja planów lekcji"; fi
+          git add ostatnie-sprawdzenie.txt
           git commit -m "$MSG" || true
           git push origin HEAD:main
           git push --force origin HEAD:gh-pages

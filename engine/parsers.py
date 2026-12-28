@@ -200,10 +200,16 @@ def dobryplan(cfg):
     s = session()
     r = get(s, cfg["zrodlo"])
     r.raise_for_status()
-    links = re.findall(r'href="([^"]*/Plany/[^"]+)"', r.text) or re.findall(r'href="([^"]*[Pp]lan[^"]*/)"', r.text)
-    if not links:
+    links = re.findall(r'href=["\']([^"\']*/Plany/[^"\']+)["\']', r.text, re.I)
+    cache = cfg["_dir"] / "data" / "zrodlo.txt" if cfg.get("_dir") else None
+    if links:
+        url = requests.compat.urljoin(cfg["zrodlo"], links[0])
+        if cache:
+            cache.write_text(url, encoding="utf-8")
+    elif cache and cache.exists():   # strona szkoły czasem nie pokazuje linku – ostatni znany adres planu
+        url = cache.read_text(encoding="utf-8").strip()
+    else:
         raise RuntimeError("na stronie szkoły nie ma linku do planu")
-    url = requests.compat.urljoin(cfg["zrodlo"], links[0])
     m = re.search(r"(\d{2})-(\d{2})-(\d{4})", url)
     frm = datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
     r = get(s, url)
