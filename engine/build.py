@@ -68,6 +68,17 @@ def load_names(folder):
     return tn
 
 
+def load_sprzeciwy(folder):
+    """Kody nauczycieli objętych sprzeciwem RODO – ich nazwisko nie jest pokazywane (niezależnie od źródła)."""
+    f = folder / "data" / "sprzeciwy.json"
+    if not f.exists():
+        return []
+    try:
+        return [str(c) for c in json.loads(f.read_text(encoding="utf-8"))]
+    except Exception:
+        return []
+
+
 def all_names(folder, state):
     tn = {}
     for p in (state.get("cur"), state.get("next")):
@@ -204,12 +215,29 @@ def process(cfg, today, fetch=True):
     if not state.get("cur"):
         print(f"[{cfg['id']}] brak planu – strona nie powstaje")
         return code
-    tn = all_names(folder, state)
+    auto_tn = {}
+    for p in (state.get("cur"), state.get("next")):
+        if p:
+            auto_tn.update(p.get("tn") or {})
+    manual_tn = load_names(folder)
+    supp = set(load_sprzeciwy(folder))
+    tn = {**auto_tn, **manual_tn}
+    for c in supp:            # sprzeciw RODO: nazwisko nie pojawia się na stronie, z żadnego źródła
+        tn.pop(c, None)
+    # lista nauczycieli dla panelu (te nazwiska i tak są publiczne na stronie; objęci sprzeciwem – bez nazwiska)
+    naucz = []
+    for c in sorted(set(auto_tn) | set(manual_tn) | supp):
+        if c in supp:
+            naucz.append({"skrot": c, "sprzeciw": True})
+        else:
+            naucz.append({"skrot": c, "nazwisko": manual_tn.get(c) or auto_tn.get(c),
+                          "zrodlo": "reczne" if c in manual_tn else "auto"})
+    write_if_changed(folder / "data" / "nauczyciele.json", json.dumps(naucz, ensure_ascii=False, indent=1))
     missing = {}
     for p in (state["cur"], state.get("next")):
         if p:
             for c, subs in teacher_subjects(p, cfg.get("grupy")).items():
-                if c not in tn:
+                if c not in tn and c not in supp:   # objętych sprzeciwem nie zgłaszamy jako „brak nazwiska”
                     missing.setdefault(c, set()).update(subs)
     write_if_changed(folder / "data" / "brak-nazwisk.json", json.dumps(
         [{"skrot": c, "przedmioty": sorted(s)} for c, s in sorted(missing.items())], ensure_ascii=False, indent=1))

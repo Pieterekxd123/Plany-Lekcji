@@ -68,7 +68,7 @@ def titlecase(s):
                   if m.group(0).islower() or m.group(0).isupper() else m.group(0), s)
 
 
-def analyse(z, codes, tn):
+def analyse(z, codes, tn, sprzeciwy=()):
     """Zwraca (decyzja, skrót, 'Imię Nazwisko', powody). decyzja: dodaj / sprawdz / odrzuc / bez_zmian."""
     imie, nazw = titlecase(z.get("imie", "")), titlecase(z.get("nazwisko", ""))
     full = f"{imie} {nazw}".strip()
@@ -86,6 +86,9 @@ def analyse(z, codes, tn):
             code = alt[0]
         else:
             return "odrzuc", code, full, ["takiego skrótu nie ma w planie"]
+    if code in sprzeciwy:          # nauczyciel jest na liście „bez zgody” – nie blokujemy na stałe (zgoda może się zmienić),
+        # ale kierujemy do ręcznego sprawdzenia z wyraźnym ostrzeżeniem, żeby nikt nie przywrócił nazwiska przez przypadek
+        return "sprawdz", code, full, why + ["UWAGA: nauczyciel na liście „bez zgody” — zatwierdzenie PRZYWRÓCI jego nazwisko"]
     fc = fold(code)
     letters = subseq(fc, fold(imie + nazw)) or subseq(fc, fold(nazw + imie))
     why.append("litery skrótu pasują do imienia i nazwiska" if letters else "litery skrótu NIE pasują do imienia i nazwiska")
@@ -149,10 +152,13 @@ class School:
         self.dir = ROOT / cfg["id"]
         d = self.dir / "data"
         self.sf, self.pf = d / "zgloszenia.json", d / "do-sprawdzenia.json"
+        self.spf = d / "sprzeciwy.json"
         self.state = json.loads(self.sf.read_text(encoding="utf-8")) if self.sf.exists() else {"od": 0, "historia": []}
         self.state.setdefault("dec_od", 0)
         self.state.setdefault("historia", [])
         self.pending = json.loads(self.pf.read_text(encoding="utf-8")) if self.pf.exists() else []
+        self.sprzeciwy = [str(c) for c in json.loads(self.spf.read_text(encoding="utf-8"))] if self.spf.exists() else []
+        self.sprzeciwy_before = list(self.sprzeciwy)
         self.lines = read_lines(self.dir)
         self.before = list(self.lines)
         self.removed = []
@@ -167,6 +173,8 @@ class School:
             write_lines(self.dir, self.lines)
         self.sf.write_text(json.dumps(self.state, ensure_ascii=False, indent=1), encoding="utf-8")
         self.pf.write_text(json.dumps(self.pending, ensure_ascii=False, indent=1), encoding="utf-8")
+        if self.sprzeciwy != self.sprzeciwy_before:
+            self.spf.write_text(json.dumps(sorted(set(self.sprzeciwy)), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def apply_decisions(schools):
@@ -179,10 +187,20 @@ def apply_decisions(schools):
         code, full, dec = d["skrot"], d.get("osoba", ""), d["decyzja"]
         if dec == "zatwierdz" and full:
             set_name(s.lines, code, full)
+            if code in s.sprzeciwy:          # świadome przywrócenie: zdejmij z listy „bez zgody”
+                s.sprzeciwy[:] = [c for c in s.sprzeciwy if c != code]
             what = "zatwierdzone"
         elif dec == "usun":
             s.lines[:] = remove_name(s.lines, code, full)
             what = "usunięte"
+        elif dec == "sprzeciw":            # sprzeciw RODO: ukryj nazwisko i zablokuj ponowne dodanie
+            if code not in s.sprzeciwy:
+                s.sprzeciwy.append(code)
+            s.lines[:] = remove_name(s.lines, code, "")
+            what = "ukryte (sprzeciw)"
+        elif dec == "sprzeciw-cofnij":
+            s.sprzeciwy[:] = [c for c in s.sprzeciwy if c != code]
+            what = "sprzeciw cofnięty"
         else:
             what = "odrzucone ręcznie"
         s.pending[:] = [p for p in s.pending if p["id"] != d.get("zgloszenie")]
@@ -211,7 +229,7 @@ def analyse_new(schools):
                 auto.update(p.get("tn") or {})
         tn = {**auto, **{ln.split("=", 1)[0].strip(): ln.split("=", 1)[1].strip()
                          for ln in s.lines if "=" in ln and not ln.lstrip().startswith("#")}}
-        dec, code, full, why = analyse(z, codes, tn)
+        dec, code, full, why = analyse(z, codes, tn, s.sprzeciwy)
         if dec == "dodaj":
             set_name(s.lines, code, full)
         if dec == "sprawdz":
@@ -232,8 +250,7 @@ def main():
     only_submissions = "--zgloszenia" in sys.argv
     schools = {c["id"]: School(c) for c in build.schools()}
     try:
-        if not only_submissions:
-            apply_decisions(schools)
+        apply_decisions(schools)               # decyzje (w tym sprzeciwy) stosujemy w każdym uruchomieniu
         if not only_decisions:
             analyse_new(schools)
     except requests.RequestException as e:

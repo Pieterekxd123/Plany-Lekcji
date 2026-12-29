@@ -1,0 +1,417 @@
+[
+ {
+  "skrot": "AF",
+  "nazwisko": "Aleksandra Frontczak",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "AK",
+  "nazwisko": "Anna Klimas",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "AP",
+  "nazwisko": "Agnieszka Popiela",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "AS",
+  "nazwisko": "Agnieszka Sobańska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "AZ",
+  "nazwisko": "Adrian Zakolski",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "BA",
+  "nazwisko": "Andrzej Bieniek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "BJ",
+  "nazwisko": "Beata Janczewska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "BM",
+  "nazwisko": "Marek Bolek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "BO",
+  "nazwisko": "Bogumiła Osińska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "CB",
+  "nazwisko": "Beata Cichoń",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "CK",
+  "nazwisko": "Celina Kusek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "CO",
+  "nazwisko": "Chinwe Okpue",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Ci",
+  "nazwisko": "Jakub Cisek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "DD",
+  "nazwisko": "Dorota Strutyńska-Duszyńska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "DL",
+  "nazwisko": "Danuta Lesiak",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "DS",
+  "nazwisko": "Donata Stefanowska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "DW",
+  "nazwisko": "Dominika Wieczorek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "DZ",
+  "nazwisko": "Zofia Dankowska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "EB",
+  "nazwisko": "Elżbieta Buchholz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "EK",
+  "nazwisko": "Ewa Kłos",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "El",
+  "nazwisko": "Elżbieta Orłowicz-El Mansour",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "EŁ",
+  "nazwisko": "Ewa Łańkut",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "GZ",
+  "nazwisko": "Grzegorz Żakowicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Go",
+  "nazwisko": "Monika Gołdyn-Krul",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "HA",
+  "nazwisko": "Anita Horbat",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "HL",
+  "nazwisko": "Hanna Lejsa",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JC",
+  "nazwisko": "Julia Ciurzyńska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JJ",
+  "nazwisko": "Joanna Jakimiuk",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JK",
+  "nazwisko": "Julita Klask",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JM",
+  "nazwisko": "Magdalena Janik",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JO",
+  "nazwisko": "Jarosław Okulicz-Kozaryn",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "JW",
+  "nazwisko": "Justyna Woźny",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Jr",
+  "nazwisko": "Katarzyna Jörgen-Warkusz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "KG",
+  "nazwisko": "Karolina Gontarz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "KK",
+  "nazwisko": "Krystyna Kosek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "KM",
+  "nazwisko": "Maria Kieszek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "KO",
+  "nazwisko": "Katarzyna Ochodek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "KS",
+  "nazwisko": "Katarzyna Stefanowicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Ka",
+  "nazwisko": "Mirosława Karbowiak",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Kb",
+  "nazwisko": "Marcin Kluba",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Kl",
+  "nazwisko": "Magdalena Kolasa",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Kr",
+  "nazwisko": "Aleksandra Kurzyńska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Kt",
+  "nazwisko": "Katarzyna Kaczorowska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Ku",
+  "nazwisko": "Anna Kuszczyńska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Kw",
+  "nazwisko": "Mateusz Kurkowski",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "LB",
+  "nazwisko": "Laura Baranowska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "LM",
+  "nazwisko": "Michał Lesiak",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "LR",
+  "nazwisko": "Rafał Lach",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "MA",
+  "nazwisko": "Agnieszka Macińska-Drążek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "MF",
+  "nazwisko": "Maria Frank-Banaszewska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "MW",
+  "nazwisko": "Wanda Merwińska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "MY",
+  "nazwisko": "Joanna Moyseowicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Md",
+  "nazwisko": "Agnieszka Madej",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Mm",
+  "nazwisko": "Mirosław Marcinkiewicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Mo",
+  "nazwisko": "Małgorzata Moszonkowska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Mz",
+  "nazwisko": "Maria Mazurek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "NP",
+  "nazwisko": "Norbert Promirski",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "PA",
+  "nazwisko": "Anna Pandura",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "PM",
+  "nazwisko": "Marta Pahulicz-Ranosz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "PP",
+  "nazwisko": "Piotr Pitura",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Pc",
+  "nazwisko": "Aleksandra Paciorek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Pl",
+  "nazwisko": "Adam Plantos",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Pt",
+  "nazwisko": "Paweł Patreucha",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "RW",
+  "nazwisko": "Radosław Wnęk",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Ru",
+  "nazwisko": "Mariusz Rudkiewicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "SD",
+  "nazwisko": "Sylwia Draguła",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "SM",
+  "nazwisko": "Małgorzata Seweryn",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "SZ",
+  "nazwisko": "Zuzanna Szeredi",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Se",
+  "nazwisko": "Monika Semenowicz",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Sh",
+  "nazwisko": "Anna Stelmach",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "So",
+  "nazwisko": "Agnieszka Sołodyna",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "Su",
+  "nazwisko": "Agnieszka Subik-Skonieczna",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "TJ",
+  "nazwisko": "Joanna Tokarz-Hucał",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "WA",
+  "nazwisko": "Agata Wróblewska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "WB",
+  "nazwisko": "Beata Hansson",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "WK",
+  "nazwisko": "Wanda Kowalewska",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "WZ",
+  "nazwisko": "Wojciech Zalewski",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ZM",
+  "nazwisko": "Zbigniew Mazurek",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ZP",
+  "nazwisko": "Piotr Zołotajkin",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ZŁ",
+  "nazwisko": "Zbigniew Łobas",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ŁB",
+  "nazwisko": "Łukasz Bereski",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ŁJ",
+  "nazwisko": "Joanna Łuczak",
+  "zrodlo": "reczne"
+ },
+ {
+  "skrot": "ŁM",
+  "nazwisko": "Łukasz Maskos-Nysler",
+  "zrodlo": "reczne"
+ }
+]

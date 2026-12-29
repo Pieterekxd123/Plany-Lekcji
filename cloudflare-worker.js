@@ -9,7 +9,7 @@
 //   POST /admin/login    {login, haslo}  → {login, szkoly, token}   albo  {token} → odświeżenie sesji
 //   Moderacja (decyzja/uwagi/uwaga-usun) autoryzowana TOKENEM sesji; hasło wysyłane tylko przy logowaniu.
 //   Zmiana hasła unieważnia wszystkie sesje danego konta (wylogowanie na wszystkich urządzeniach).
-//   POST /admin/decyzja  {login, haslo, szkola, id, decyzja: zatwierdz|odrzuc|usun, skrot, osoba}
+//   POST /admin/decyzja  {login, haslo, szkola, id, decyzja: zatwierdz|odrzuc|usun|sprzeciw|sprzeciw-cofnij, skrot, osoba}
 //   POST /admin/haslo    {login, haslo, nowe}
 //   POST /admin/uwagi    {login, haslo}                 → zgłoszenia błędów/propozycji ze szkół konta
 //   POST /admin/uwaga-usun {login, haslo, id}          – „załatwione”: usuwa zgłoszenie
@@ -181,7 +181,7 @@ export default {
           const decyzja = String(b.decyzja || "");
           const szkola = school(b.szkola);
           if (!can(acc, szkola)) return json({ ok: false, error: "To konto nie ma dostępu do tej szkoły." }, 403, h);
-          if (!["zatwierdz", "odrzuc", "usun"].includes(decyzja)) return json({ ok: false, error: "Nieznana decyzja." }, 400, h);
+          if (!["zatwierdz", "odrzuc", "usun", "sprzeciw", "sprzeciw-cofnij"].includes(decyzja)) return json({ ok: false, error: "Nieznana decyzja." }, 400, h);
           const rec = { szkola, zgloszenie: clean(b.id, 40), decyzja, skrot: clean(b.skrot, 6), osoba: clean(b.osoba, 100), kto: login };
           if (!rec.skrot) return json({ ok: false, error: "Brak skrótu." }, 400, h);
           const ts = Date.now(), id = ts + "-" + crypto.randomUUID().slice(0, 8);
