@@ -9,7 +9,19 @@
    "powody": [
     "niedozwolone lub żartobliwe słowo (test)"
    ]
+  },
+  {
+   "ts": 1798505007186,
+   "skrot": "Ci",
+   "osoba": "",
+   "decyzja": "ukryte (sprzeciw)"
+  },
+  {
+   "ts": 1798505014851,
+   "skrot": "Ci",
+   "osoba": "",
+   "decyzja": "sprzeciw cofnięty"
   }
  ],
- "dec_od": 0
+ "dec_od": 1798505014851
 }

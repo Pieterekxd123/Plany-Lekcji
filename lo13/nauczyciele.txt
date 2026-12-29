@@ -9,7 +9,6 @@ BA = Andrzej Bieniek
 BM = Marek Bolek
 EB = Elżbieta Buchholz
 CB = Beata Cichoń
-Ci = Jakub Cisek
 JC = Julia Ciurzyńska
 DZ = Zofia Dankowska
 SD = Sylwia Draguła
