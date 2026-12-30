@@ -209,6 +209,13 @@ export default {
           if (akcja === "lista") return json({ ok: true, konta: list() }, 200, h);
           const konto = clean(b.konto, 30).toLowerCase();
           if (!/^[a-z0-9._-]{3,30}$/.test(konto)) return json({ ok: false, error: "Login: 3–30 znaków, małe litery, cyfry, . _ -" }, 400, h);
+          // tylko konto główne może ruszać konto główne i inne konta „wszystkie szkoły” oraz nadawać „*”
+          if (login !== MASTER) {
+            if (konto === MASTER || (all[konto] && all[konto].szkoly.includes("*")))
+              return json({ ok: false, error: "Tego konta może zmieniać tylko konto główne." }, 403, h);
+            if (akcja === "zapisz" && Array.isArray(b.szkoly) && b.szkoly.map(String).includes("*"))
+              return json({ ok: false, error: "Dostęp do wszystkich szkół może nadać tylko konto główne." }, 403, h);
+          }
           if (akcja === "usun") {
             if (konto === login) return json({ ok: false, error: "Nie możesz usunąć własnego konta." }, 400, h);
             delete all[konto];
