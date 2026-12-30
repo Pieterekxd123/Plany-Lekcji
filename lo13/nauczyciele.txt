@@ -85,3 +85,4 @@ ZŁ = Zbigniew Łobas
 ŁJ = Joanna Łuczak
 GZ = Grzegorz Żakowicz
 ŁM = Łukasz Maskos-Nysler
+Ci = Jakub Cisek
